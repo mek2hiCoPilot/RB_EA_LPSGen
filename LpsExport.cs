@@ -34,7 +34,10 @@ namespace RB_EA_LPSGen
         private ArrayList m_LPS_DiagramElementList = new ArrayList();
 
         private int m_FileLineNumer;
-    
+
+        public EA.Package m_PackageToStartLPSExportFrom;
+
+
         /* CTOR
          * Just to save the repository to work on.
          */
@@ -53,7 +56,22 @@ namespace RB_EA_LPSGen
         public void doExport(LPSItem LPSSItem)
         {
             EA.Diagram export;
+            
+            
+            //* mek2hi: direct search of the Info package seems to be difficult so we check of the position of the current Diagram as first workaround
+            //*  
+    
             export = curRepo.GetCurrentDiagram();     // get current selected diagram
+            export.Name.ToString();
+            export.PackageID.ToString();
+            EA.Package package = curRepo.GetPackageByID(export.PackageID);
+            package.Name.ToString();
+            m_PackageToStartLPSExportFrom = package;
+
+            //* so we have now the package from where we want to start the recursive search 
+            //* 
+
+
             LPSLayoutFormWrite LpsForm;
 
             if (export != null)
@@ -114,7 +132,12 @@ namespace RB_EA_LPSGen
 
                     // Iterate and export
                     // Iterate over everything
-                    ProcessCompleteRepository(curRepo);
+                    //* mek2hi if we don't want to do the complete Repository 
+                    //ProcessCompleteRepository(curRepo);
+                    //* we have to call this method 
+                    ProcessAllPkgs(m_PackageToStartLPSExportFrom);
+                    // and the package we takte from the one where the current Diagram is 
+
 
                     // close the file
                     m_WriteExcelFile.SaveFile();
@@ -126,11 +149,13 @@ namespace RB_EA_LPSGen
                 }
             }
         }
+
         /* This is the overriden virtual from EATreeWalker. It is called on each package found during walk.
          * It will export the package to csv as "header=true".
          */
         public override void doWithPkg(EA.Package pkg)
         {
+            
             
         }
         public override void doWithConnector(EA.Connector theConnector)
