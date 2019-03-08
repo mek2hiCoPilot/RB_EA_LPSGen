@@ -21,12 +21,14 @@ namespace RB_EA_LPSGen
         public void SetRepository(EA.Repository Repository){
             m_BaseCommands.SetRepository(Repository);
         }
-        
+
         public void ProcessCompleteRepository(EA.Repository Repository)
         {
             // iterate over all pkg in that repository
             foreach (EA.Package pkg in Repository.Models)
             {
+
+                
                 ProcessAllPkgs(pkg);
             }
         }
@@ -46,6 +48,9 @@ namespace RB_EA_LPSGen
 
             doWritePkgInfo(pkg);
 
+
+
+            
             // process elements in this package
             ProcessAllElem(pkg);
 
@@ -72,7 +77,9 @@ namespace RB_EA_LPSGen
         public void ProcessAllElem(EA.Package pkg)
         {
             m_BaseCommands.WriteToLog("ProcessAllElem:" + pkg.Name + "\n");
-        
+
+            Console.WriteLine(pkg.Name.ToString());
+
             // inc level, as we export the elements of that pkg
             m_level++;
 

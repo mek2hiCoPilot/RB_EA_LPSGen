@@ -64,8 +64,14 @@ namespace RB_EA_LPSGen
             this.rbColumnPath = new System.Windows.Forms.CheckBox();
             this.rbColumnNumbering = new System.Windows.Forms.CheckBox();
             this.rbColumnTaggedValueText1 = new System.Windows.Forms.TextBox();
+            this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.radioButtonFromRoot = new System.Windows.Forms.RadioButton();
+            this.textBoxEAGUID = new System.Windows.Forms.TextBox();
+            this.radioButtonFromCurrentDiagram = new System.Windows.Forms.RadioButton();
+            this.radioButtonEAGUID = new System.Windows.Forms.RadioButton();
             this.groupBox2.SuspendLayout();
             this.groupBox1.SuspendLayout();
+            this.groupBox3.SuspendLayout();
             this.SuspendLayout();
             // 
             // rbDiagram
@@ -79,7 +85,7 @@ namespace RB_EA_LPSGen
             // bStart
             // 
             this.bStart.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.bStart.Location = new System.Drawing.Point(49, 520);
+            this.bStart.Location = new System.Drawing.Point(46, 600);
             this.bStart.Name = "bStart";
             this.bStart.Size = new System.Drawing.Size(75, 23);
             this.bStart.TabIndex = 10;
@@ -89,7 +95,7 @@ namespace RB_EA_LPSGen
             // bCancel
             // 
             this.bCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.bCancel.Location = new System.Drawing.Point(155, 520);
+            this.bCancel.Location = new System.Drawing.Point(147, 600);
             this.bCancel.Name = "bCancel";
             this.bCancel.Size = new System.Drawing.Size(75, 23);
             this.bCancel.TabIndex = 11;
@@ -102,9 +108,9 @@ namespace RB_EA_LPSGen
             this.groupBox2.Controls.Add(this.rbCreateByDiagram);
             this.groupBox2.Controls.Add(this.rbCreateByTaggedValue);
             this.groupBox2.Controls.Add(this.rbDiagram);
-            this.groupBox2.Location = new System.Drawing.Point(12, 32);
+            this.groupBox2.Location = new System.Drawing.Point(12, 4);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(260, 78);
+            this.groupBox2.Size = new System.Drawing.Size(260, 68);
             this.groupBox2.TabIndex = 13;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Create LPS by ";
@@ -170,9 +176,9 @@ namespace RB_EA_LPSGen
             this.groupBox1.Controls.Add(this.rbColumnPath);
             this.groupBox1.Controls.Add(this.rbColumnNumbering);
             this.groupBox1.Controls.Add(this.rbColumnTaggedValueText1);
-            this.groupBox1.Location = new System.Drawing.Point(12, 116);
+            this.groupBox1.Location = new System.Drawing.Point(12, 197);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(260, 398);
+            this.groupBox1.Size = new System.Drawing.Size(260, 387);
             this.groupBox1.TabIndex = 14;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "LPS columns";
@@ -415,11 +421,69 @@ namespace RB_EA_LPSGen
             this.rbColumnTaggedValueText1.Size = new System.Drawing.Size(133, 20);
             this.rbColumnTaggedValueText1.TabIndex = 6;
             // 
+            // groupBox3
+            // 
+            this.groupBox3.Controls.Add(this.radioButtonFromRoot);
+            this.groupBox3.Controls.Add(this.textBoxEAGUID);
+            this.groupBox3.Controls.Add(this.radioButtonFromCurrentDiagram);
+            this.groupBox3.Controls.Add(this.radioButtonEAGUID);
+            this.groupBox3.Location = new System.Drawing.Point(12, 79);
+            this.groupBox3.Name = "groupBox3";
+            this.groupBox3.Size = new System.Drawing.Size(260, 112);
+            this.groupBox3.TabIndex = 14;
+            this.groupBox3.TabStop = false;
+            this.groupBox3.Text = "Start Creation from";
+            this.groupBox3.Enter += new System.EventHandler(this.groupBox3_Enter);
+            // 
+            // radioButtonFromRoot
+            // 
+            this.radioButtonFromRoot.AutoSize = true;
+            this.radioButtonFromRoot.Checked = true;
+            this.radioButtonFromRoot.Location = new System.Drawing.Point(17, 71);
+            this.radioButtonFromRoot.Name = "radioButtonFromRoot";
+            this.radioButtonFromRoot.Size = new System.Drawing.Size(48, 17);
+            this.radioButtonFromRoot.TabIndex = 9;
+            this.radioButtonFromRoot.TabStop = true;
+            this.radioButtonFromRoot.Text = "Root";
+            this.radioButtonFromRoot.UseVisualStyleBackColor = true;
+            this.radioButtonFromRoot.CheckedChanged += new System.EventHandler(this.radioButton1_CheckedChanged);
+            // 
+            // textBoxEAGUID
+            // 
+            this.textBoxEAGUID.Location = new System.Drawing.Point(115, 16);
+            this.textBoxEAGUID.Name = "textBoxEAGUID";
+            this.textBoxEAGUID.Size = new System.Drawing.Size(133, 20);
+            this.textBoxEAGUID.TabIndex = 8;
+            this.textBoxEAGUID.TextChanged += new System.EventHandler(this.textBoxEAGUID_TextChanged);
+            // 
+            // radioButtonFromCurrentDiagram
+            // 
+            this.radioButtonFromCurrentDiagram.AutoSize = true;
+            this.radioButtonFromCurrentDiagram.Location = new System.Drawing.Point(17, 45);
+            this.radioButtonFromCurrentDiagram.Name = "radioButtonFromCurrentDiagram";
+            this.radioButtonFromCurrentDiagram.Size = new System.Drawing.Size(100, 17);
+            this.radioButtonFromCurrentDiagram.TabIndex = 7;
+            this.radioButtonFromCurrentDiagram.Text = "current Diagram";
+            this.radioButtonFromCurrentDiagram.UseVisualStyleBackColor = true;
+            this.radioButtonFromCurrentDiagram.CheckedChanged += new System.EventHandler(this.radioButtonFromCurrentDiagram_CheckedChanged);
+            // 
+            // radioButtonEAGUID
+            // 
+            this.radioButtonEAGUID.AutoSize = true;
+            this.radioButtonEAGUID.Location = new System.Drawing.Point(17, 19);
+            this.radioButtonEAGUID.Name = "radioButtonEAGUID";
+            this.radioButtonEAGUID.Size = new System.Drawing.Size(69, 17);
+            this.radioButtonEAGUID.TabIndex = 5;
+            this.radioButtonEAGUID.Text = "EA GUID";
+            this.radioButtonEAGUID.UseVisualStyleBackColor = true;
+            this.radioButtonEAGUID.CheckedChanged += new System.EventHandler(this.radioButtonEAGUID_CheckedChanged);
+            // 
             // LPSLayoutFormWrite
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(284, 555);
+            this.ClientSize = new System.Drawing.Size(284, 635);
+            this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.bCancel);
@@ -432,6 +496,8 @@ namespace RB_EA_LPSGen
             this.groupBox2.PerformLayout();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
+            this.groupBox3.ResumeLayout(false);
+            this.groupBox3.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -474,5 +540,10 @@ namespace RB_EA_LPSGen
         private System.Windows.Forms.TextBox rbCreateByTaggedValue_Tag_2;
         private System.Windows.Forms.TextBox rbCreateByTaggedValue_Tag;
         private System.Windows.Forms.CheckBox rbColumnName;
+        private System.Windows.Forms.GroupBox groupBox3;
+        private System.Windows.Forms.TextBox textBoxEAGUID;
+        private System.Windows.Forms.RadioButton radioButtonFromCurrentDiagram;
+        private System.Windows.Forms.RadioButton radioButtonEAGUID;
+        private System.Windows.Forms.RadioButton radioButtonFromRoot;
     }
 }

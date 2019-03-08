@@ -9,29 +9,29 @@ using System.Text;
     {
 
         public bool m_CreateLPS_By_TaggedValue = true;
-        public string m_CreateByTaggedValue_Tag = "GMMY16_LPS_ID";
+        public string m_CreateByTaggedValue_Tag = "GMVCU_LPS_ID";
 
-        public bool m_ColumnNumbering = true;
+        public bool m_ColumnNumbering = false;
         public bool m_ColumnName = true;
         public bool m_ColumnTaggedLPS_ID = true;
         public bool m_ColumnPath = true;
         public bool m_ColumnElementID = true;
-        public bool m_ColumnNotes = true;
+        public bool m_ColumnNotes = false;
 
-        public bool m_ColumnTaggedValue1 = true;
+        public bool m_ColumnTaggedValue1 = false;
         public string m_ColumnTaggedValueText1_Tag = "GMMY16_Team";
-        public bool m_ColumnTaggedValue2 = true;
+        public bool m_ColumnTaggedValue2 = false;
         public string m_ColumnTaggedValueText2_Tag = "CpM";
-        public bool m_ColumnTaggedValue3 = true;
+        public bool m_ColumnTaggedValue3 = false;
         public string m_ColumnTaggedValueText3_Tag = "Supplier";
-        public bool m_ColumnTaggedValue4 = true;
+        public bool m_ColumnTaggedValue4 = false;
         public string m_ColumnTaggedValueText4_Tag = "Licence";
-        public bool m_ColumnTaggedValue5 = true;
+        public bool m_ColumnTaggedValue5 = false;
         public string m_ColumnTaggedValueText5_Tag = "Linknode";
-        public bool m_ColumnTaggedValue6 = true;
+        public bool m_ColumnTaggedValue6 = false;
         public string m_ColumnTaggedValueText6_Tag = "SourceCodeRepository";
-        public bool m_ColumnTaggedValue7 = false;
-        public string m_ColumnTaggedValueText7_Tag = "";
+        public bool m_ColumnTaggedValue7 = true;
+        public string m_ColumnTaggedValueText7_Tag = "GMVCU_Team";
         public bool m_ColumnTaggedValue8 = false;
         public string m_ColumnTaggedValueText8_Tag = "";
         public bool m_ColumnTaggedValue9 = false; 
@@ -58,6 +58,12 @@ using System.Text;
         public string m_Value_TaggedValue10 = "";
 
 
+        public bool m_radioButtonEAGUID = false;
+        public bool m_radioButtonFromCurrentDiagram = false;
+        public bool m_radioButtonFromRoot = true;    
+        public String m_textBoxEAGUID ="";
+
+
         public LPSItem()
         {
             Clear();
@@ -80,7 +86,8 @@ using System.Text;
             m_Value_TaggedValue7 = "";
             m_Value_TaggedValue8 = "";
             m_Value_TaggedValue9 = "";
-            m_Value_TaggedValue10 = ""; 
+            m_Value_TaggedValue10 = "";
+            m_textBoxEAGUID ="";
         }
 
         public void Copy(LPSItem c)
@@ -132,7 +139,13 @@ using System.Text;
             m_Value_TaggedValue7 = c.m_Value_TaggedValue7;
             m_Value_TaggedValue8 = c.m_Value_TaggedValue8;
             m_Value_TaggedValue9 = c.m_Value_TaggedValue9;
-            m_Value_TaggedValue10 = c.m_Value_TaggedValue10; 
+            m_Value_TaggedValue10 = c.m_Value_TaggedValue10;
+
+            m_radioButtonEAGUID = c.m_radioButtonEAGUID;
+            m_radioButtonFromCurrentDiagram = c.m_radioButtonFromCurrentDiagram;
+            m_textBoxEAGUID = c.m_textBoxEAGUID;
+
+
 
         }
  

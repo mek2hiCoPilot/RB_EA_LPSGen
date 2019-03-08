@@ -62,14 +62,12 @@ namespace RB_EA_LPSGen
             //*  
     
             export = curRepo.GetCurrentDiagram();     // get current selected diagram
-            export.Name.ToString();
-            export.PackageID.ToString();
-            EA.Package package = curRepo.GetPackageByID(export.PackageID);
-            package.Name.ToString();
-            m_PackageToStartLPSExportFrom = package;
+            
+            
+            
 
-            //* so we have now the package from where we want to start the recursive search 
             //* 
+
 
 
             LPSLayoutFormWrite LpsForm;
@@ -88,11 +86,12 @@ namespace RB_EA_LPSGen
                 // forward diagram name to dialog
                 if (LpsForm.ShowDialog() == DialogResult.OK)
                 {
-
                     m_LPSItem = LpsForm.Get_LPSLayoutData();
 
                     m_level = 0;    //init hierachy level
-                    string ExcelFileName = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory) + "\\LPS" + ".xls";
+                    DateTime dateTime = DateTime.Now;
+                    string dt = dateTime.ToString("yyyy.MM.dd.H.mm_");
+                    string ExcelFileName = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory) + "\\" + dt + "LPS" + ".xls";
 
                     // raise progress popup
                     m_ProgressForm = new ProgressForm();
@@ -115,7 +114,7 @@ namespace RB_EA_LPSGen
                     m_LPS_DiagramElementList.Clear();
                     int iCounterLink = 0;
 
-
+                    // check if the user selected to create LPS by Diagram value
                     if ((m_LPSItem.m_CreateLPS_By_TaggedValue == false) && (export != null))
                     {
                         foreach (EA.DiagramLink edge in export.DiagramLinks)
@@ -128,15 +127,64 @@ namespace RB_EA_LPSGen
                         {
                             m_LPS_DiagramElementList.Add(diagram.ElementID.ToString());
                         }
+                        ProcessCompleteRepository(curRepo); //added this here becasue this was always executed in the former implementation 
                     }
 
-                    // Iterate and export
-                    // Iterate over everything
-                    //* mek2hi if we don't want to do the complete Repository 
-                    //ProcessCompleteRepository(curRepo);
-                    //* we have to call this method 
-                    ProcessAllPkgs(m_PackageToStartLPSExportFrom);
-                    // and the package we takte from the one where the current Diagram is 
+                    // check if the user selected to create LPS by tagged value
+                    if (m_LPSItem.m_CreateLPS_By_TaggedValue)
+                    {
+                        // check if the user selected to create LPS starting from the current Diagram
+                        if (m_LPSItem.m_radioButtonFromCurrentDiagram)
+                        { 
+                            // the current implementation checks if a diagram is selected if not the selection should not be possible but better check here again 
+                            if (export != null)
+                            {
+                                export.Name.ToString(); 
+                                export.PackageID.ToString();
+                                EA.Package package = curRepo.GetPackageByID(export.PackageID);
+                                package.Name.ToString();
+                                m_PackageToStartLPSExportFrom = package;
+                                //* mek2hi if we don't want to do the complete Repository
+                                //* we have to call this method 
+                                ProcessAllPkgs(m_PackageToStartLPSExportFrom);
+                                // and the package we takte from the one where the current Diagram is 
+                            }
+                        }
+                         // check if the user selected to create LPS starting from  EA GUID package
+                        if (m_LPSItem.m_radioButtonEAGUID)
+                        {
+                           if (m_LPSItem.m_textBoxEAGUID!="")
+                           {
+                               EA.Package package1 = curRepo.GetPackageByGuid(m_LPSItem.m_textBoxEAGUID);
+                               if (package1 != null)
+                               {
+                                   m_PackageToStartLPSExportFrom = package1;
+                                   ProcessAllPkgs(m_PackageToStartLPSExportFrom);
+                               }
+                               else
+                               {
+                                   // show Popup ("The select GUID must be a package");
+                                            
+                               }
+                               
+                           }
+                           else
+                           {
+                               // show Popup EAGUID must not be empty
+                           }    
+                                
+    
+                            
+                            }
+                        if (m_LPSItem.m_radioButtonFromRoot)
+                        {
+                            ProcessAllPkgs(m_PackageToStartLPSExportFrom);   
+                        
+                        }
+                        }
+                    }
+
+
 
 
                     // close the file
@@ -148,7 +196,8 @@ namespace RB_EA_LPSGen
                     NotUsedElements();
                 }
             }
-        }
+        
+
 
         /* This is the overriden virtual from EATreeWalker. It is called on each package found during walk.
          * It will export the package to csv as "header=true".

@@ -28,9 +28,11 @@ namespace RB_EA_LPSGen
             if (diagram != null)
             {
                 this.rbDiagram.Text = diagram;
+                
             } else {
                 this.rbDiagram.Text = "";
                 this.rbCreateByDiagram.Enabled = false;
+                this.radioButtonFromCurrentDiagram.Enabled = false; //this is needed if no diagram is currently selected then also the selection should be disabeld
             }
 
             this.rbColumnNumbering.Checked = item.m_ColumnNumbering;
@@ -39,6 +41,8 @@ namespace RB_EA_LPSGen
             this.rbColumnPath.Checked = item.m_ColumnPath;
             this.rbColumnElementID.Checked = item.m_ColumnElementID;
             this.rbColumnNotes.Checked = item.m_ColumnNotes;
+            
+
 
             this.rbColumnTaggedValue1.Checked = item.m_ColumnTaggedValue1;
             this.rbColumnTaggedValueText1.Text = item.m_ColumnTaggedValueText1_Tag;
@@ -77,7 +81,15 @@ namespace RB_EA_LPSGen
             LPSItem ret = new LPSItem();
             ret.m_CreateLPS_By_TaggedValue = this.rbCreateByTaggedValue.Checked;
             ret.m_CreateByTaggedValue_Tag = this.rbCreateByTaggedValue_Tag.Text;
+
             
+
+            ret.m_radioButtonEAGUID = this.radioButtonEAGUID.Checked;
+            ret.m_radioButtonFromCurrentDiagram = this.radioButtonFromCurrentDiagram.Checked;
+            ret.m_textBoxEAGUID = this.textBoxEAGUID.Text;
+            ret.m_radioButtonFromRoot = this.radioButtonFromRoot.Checked;
+
+
             ret.m_ColumnNumbering = this.rbColumnNumbering.Checked;
             ret.m_ColumnName = this.rbColumnName.Checked;
             ret.m_ColumnTaggedLPS_ID = this.rbColumnLPS_ID.Checked;
@@ -120,6 +132,31 @@ namespace RB_EA_LPSGen
         private void rbHasChanged_ByTaggedValue_Tag(object sender, EventArgs e)
         {
             this.rbCreateByTaggedValue_Tag_2.Text = this.rbCreateByTaggedValue_Tag.Text;
+        }
+
+        private void groupBox3_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void radioButtonEAGUID_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void radioButtonFromCurrentDiagram_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void radioButton1_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBoxEAGUID_TextChanged(object sender, EventArgs e)
+        {
+
         }
 
     }
