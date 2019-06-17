@@ -62,13 +62,16 @@ namespace RB_EA_LPSGen
             //*  
     
             export = curRepo.GetCurrentDiagram();     // get current selected diagram
-            
-            
-            
 
-            //* 
+            EA.Package package_ = curRepo.GetTreeSelectedPackage();
+            Console.WriteLine(package_.Name.ToString());
 
+                //Thats what I was looking for ;-)) 
 
+            // Next step cut the LPS Dxport from the ogher tools make it non modal 
+            // 
+            // set tag = e.TaggedValues.AddNew("Comment", "Hello World!")
+            // tag.Update
 
             LPSLayoutFormWrite LpsForm;
 
@@ -220,8 +223,9 @@ namespace RB_EA_LPSGen
             bool fDiagramListFound = false;
             m_BaseCommands.WriteToLog("doWithElem: Level: " + m_level + ", Name:" + elem.Name + ", Type: " + elem.Type + "\n");
 
-            
-            if ((elem.Type == "Component") )//*|| (elem.Type == "Interface") || (elem.Type == "Class")) )//&& (DisplayInLPS(ActualElement)) /*&& (GetLPSLevelFromNotes(ActualElement) <= m_LPSLevel)*/ && (!IsDocumented(elem)))
+
+            if ((elem.Type == "Component") || (elem.Type == "Artifact"))
+                //*|| (elem.Type == "Interface") || (elem.Type == "Class")) )//&& (DisplayInLPS(ActualElement)) /*&& (GetLPSLevelFromNotes(ActualElement) <= m_LPSLevel)*/ && (!IsDocumented(elem)))
             {
                 // check if have element the tag GMMY16_LPS_ID
                 if (m_LPSItem.m_CreateLPS_By_TaggedValue == true)

@@ -14,6 +14,7 @@ namespace RB_EA_LPSGen
         private EAControl m_BaseCommands = new EAControl();
 
         private LPSItem m_LPSItem = new LPSItem();
+        private LPSItem_2 m_LPSItem_2 = new LPSItem_2();
 
         //Called Before EA starts to check Add-In Exists
         public String EA_Connect(EA.Repository Repository)
@@ -38,7 +39,9 @@ namespace RB_EA_LPSGen
                 case "":
                     return "-&RB_EA_LPSGen";
                 case "-&RB_EA_LPSGen":
-                    string[] ar = { "&Export LPS", "&Import LPS", "&Report Diagram Info",/*"&Compare Data", "&Create new Elements",*/ "-", "Check database", "Check product declarations", "Check source code", "Found last changes", "Tag maintenance", "Color Diagram", "-", "About..." };
+                    //string[] ar = { "&Export LPS", "&Import LPS", "&Report Diagram Info",/*"&Compare Data", "&Create new Elements",*/ "-", "Check database", "Check product declarations", "Check source code", "Found last changes", "Tag maintenance", "Color Diagram", "-", "About..." };
+                    string[] ar = { "&Export LPS", "&Export LPS_2"}; // mek2hi: removed all other items becasue I will no maintain them and I think many of them are outdated
+
                     return ar;
             }
             return "";
@@ -82,8 +85,13 @@ namespace RB_EA_LPSGen
             {
                     
                 case "&Export LPS":
-                    LpsExport lpsexp = new LpsExport(Repository);
+                    LpsExport lpsexp = new LpsExport(Repository); 
                     lpsexp.doExport(m_LPSItem);
+                    break;
+
+                case "&Export LPS_2":
+                    LpsExport_2 lpsexp_2 = new LpsExport_2(Repository); //mek2hi: this is the only existing entry in the new list 
+                    lpsexp_2.doExport(m_LPSItem_2);
                     break;
 
                 case "&Import LPS":

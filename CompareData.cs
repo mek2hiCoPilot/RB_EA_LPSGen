@@ -60,7 +60,7 @@ namespace RB_EA_LPSGen
 
 
             string ExcelFileName = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory) + "\\Compare8" + ".xls";
-            m_WriteExcelFile.OpenFile(ExcelFileName, null);
+            m_WriteExcelFile.OpenFile(ExcelFileName);
 
             int iMaxRows = m_ReadExcelFile.GetMaxRows();
             int iMaxColums = m_ReadExcelFile.GetMaxColums();

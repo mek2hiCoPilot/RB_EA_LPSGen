@@ -32,12 +32,12 @@ using System.Text;
         public string m_ColumnTaggedValueText6_Tag = "SourceCodeRepository";
         public bool m_ColumnTaggedValue7 = true;
         public string m_ColumnTaggedValueText7_Tag = "GMVCU_Team";
-        public bool m_ColumnTaggedValue8 = false;
-        public string m_ColumnTaggedValueText8_Tag = "";
-        public bool m_ColumnTaggedValue9 = false; 
-        public string m_ColumnTaggedValueText9_Tag = ""; 
-        public bool m_ColumnTaggedValue10 = false;
-        public string m_ColumnTaggedValueText10_Tag = "";
+        public bool m_ColumnTaggedValue8 = true;
+        public string m_ColumnTaggedValueText8_Tag = "GMVCU_SWCDD_NAME";
+        public bool m_ColumnTaggedValue9 = true;
+        public string m_ColumnTaggedValueText9_Tag = "GMVCU_SWCDD_LINK"; 
+        public bool m_ColumnTaggedValue10 = true;
+        public string m_ColumnTaggedValueText10_Tag = "GMVCU_Supplier";
 
         public string m_Value_Numbering = "";
         public string m_Value_COMPONENT_NAME = "";
