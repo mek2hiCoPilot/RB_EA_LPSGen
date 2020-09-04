@@ -1,0 +1,19 @@
+:: Script to install RB_EA_LPSGen plugin to Sparx Enterprise Architect
+@echo off
+echo ###
+
+echo ### Windows7: Installing RB_EA_Plugin ###
+:: jump to the current directory. this is necessary, if tstarted as admin
+cd %~dp0
+
+:: register plugin to EA
+regedit /s RB_EA_LPSGen.reg
+cd bin\Release
+
+:: register DLL 
+C:\Windows\Microsoft.NET\Framework\v2.0.50727\RegAsm.exe RB_EA_LPSGen.dll /codebase
+
+
+echo ###
+echo ### FINISHED ###
+pause

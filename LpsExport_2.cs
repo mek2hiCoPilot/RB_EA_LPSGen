@@ -55,23 +55,20 @@ namespace RB_EA_LPSGen
          */
         public void doExport(LPSItem_2 LPSSItem_2)
         {
-            //EA.Diagram export;
-            
-            
-            //* mek2hi: direct search of the Info package seems to be difficult so we check of the position of the current Diagram as first workaround
-            //*  
-    
-            //export = curRepo.GetCurrentDiagram();     // get current selected diagram
+
             
             EA.Package export_package = curRepo.GetTreeSelectedPackage();
             Console.WriteLine(export_package.Name.ToString());
             
-                //Thats what I was looking for ;-)) 
+            // Tasks
+            // - Start the tool from the current Package to improve runtime performance -> done 
+            // - cut the LPS Export from the other tools -> done 
+            // - make the tool available to everyone and provide some info in a Wiki 
+            // - add an error view output to the tool   
+            // - make the settings load / writeable  
+            // - make it non modal 
+            // - add unit tests 
 
-            // Next step cut the LPS Dxport from the ogher tools make it non modal 
-            // 
-            // set tag = e.TaggedValues.AddNew("Comment", "Hello World!")
-            // tag.Update
 
             LPSLayoutFormWrite_2 LpsForm;
 
@@ -220,6 +217,75 @@ namespace RB_EA_LPSGen
         {
         }
 
+        public void printInterfaceInformation(EA.Element elem)
+        {
+
+            // we want to print the interface information  
+            // Name Of the Interface + GUID  
+            // List of the Components + Metatype (Realization / Usage) + GUID 
+            // List of functions returnvalue and parameters 
+            // all standard LPS Items 
+            m_WriteExcelFile.WriteToFile((m_FileLineNumer - 1), 9, elem.Notes);
+            
+            System.Diagnostics.Debug.WriteLine(elem.Name + "," + elem.ElementGUID);
+
+            
+            // get the links to the components 
+
+            EA.Collection connectorcollection = elem.Connectors;
+            EA.Connector connector;
+            EA.Element classNome;
+            for (short c = 0; c < connectorcollection.Count; c++)
+            {
+                connector = (EA.Connector)connectorcollection.GetAt(c);
+                classNome = curRepo.GetElementByID(connector.ClientID);
+
+                System.Diagnostics.Debug.WriteLine(connector.MetaType);
+                System.Diagnostics.Debug.WriteLine((connector.MetaType == "Realisation") | (connector.MetaType == "Usage"));
+
+                if ((connector.MetaType == "Realisation") | (connector.MetaType == "Usage"))
+                {
+                    System.Diagnostics.Debug.WriteLine(connector.MetaType + "," + classNome.Name + "," + classNome.ElementGUID);
+                    m_WriteExcelFile.WriteToFile(m_FileLineNumer, 2, classNome.Name);
+                    m_WriteExcelFile.WriteToFile(m_FileLineNumer, 3, connector.MetaType);
+                    m_WriteExcelFile.WriteToFile(m_FileLineNumer, 4, classNome.ElementGUID);
+
+                    m_FileLineNumer++;
+                }
+            }
+
+                int methodcount = elem.MethodsEx.Count;
+                int parametercount;
+                EA.Method method;
+                EA.Collection collection;
+                EA.Parameter parameter;
+                // get the methods
+                for (short i = 0; i < methodcount; i++)
+                {
+                    method = (EA.Method)elem.Methods.GetAt(i);
+                    System.Diagnostics.Debug.WriteLine(method.Name + " ");
+                    collection = method.Parameters;
+                    parametercount = collection.Count;
+                    m_WriteExcelFile.WriteToFile(m_FileLineNumer, 3, "method " + (i+1));
+                    m_WriteExcelFile.WriteToFile(m_FileLineNumer, 2, method.Name);
+                    m_WriteExcelFile.WriteToFile(m_FileLineNumer, 4, method.MethodGUID);
+                    m_FileLineNumer++;
+                    // get the method parameters 
+                    /*
+                    for (short j = 0; j < parametercount; j++)
+                    {
+                        parameter = (EA.Parameter)collection.GetAt(j);
+                        System.Diagnostics.Debug.Write(parameter.Name + " ");
+                        System.Diagnostics.Debug.Write(parameter.Type);
+                        System.Diagnostics.Debug.WriteLine("");
+                    }
+                    */
+
+                }
+            
+     }
+
+        
         /* This is the overriden virtual from EATreeWalker. It is called on each element found during walk.
          * It will export the element to csv if it is an LPS component.
          */
@@ -230,10 +296,13 @@ namespace RB_EA_LPSGen
             m_BaseCommands.WriteToLog("doWithElem: Level: " + m_level + ", Name:" + elem.Name + ", Type: " + elem.Type + "\n");
 
 
-            if ((elem.Type == "Component") || (elem.Type == "Artifact"))
+            if ((elem.Type == "Component") || (elem.Type == "Artifact") || (elem.Type == "ExecutionEnvironment") || (elem.Type == "Interface"))
                 //*|| (elem.Type == "Interface") || (elem.Type == "Class")) )//&& (DisplayInLPS(ActualElement)) /*&& (GetLPSLevelFromNotes(ActualElement) <= m_LPSLevel)*/ && (!IsDocumented(elem)))
             {
-                // check if have element the tag GMMY16_LPS_ID
+
+
+
+                    // check if have element the tag GMMY16_LPS_ID
                 if (m_LPSItem_2.m_CreateLPS_By_TaggedValue == true)
                 {
                     foreach (EA.TaggedValue theTags in elem.TaggedValues)
@@ -304,6 +373,13 @@ namespace RB_EA_LPSGen
                     
                     m_WriteExcelFile.WriteToFile(m_FileLineNumer, false, LPSData);
                     m_FileLineNumer++;
+                    //print Interface Infos
+                    if (elem.Type == "Interface")
+                        printInterfaceInformation(elem);
+                           
+                    
+                    
+                    
                 }
 
                 m_ProcessedIDs.Add(elem.ElementID);
