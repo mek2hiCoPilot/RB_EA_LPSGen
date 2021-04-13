@@ -220,15 +220,28 @@ namespace RB_EA_LPSGen
         public void printInterfaceInformation(EA.Element elem)
         {
 
+            
+            //if (elem.Name == "IoHwAb_AncMic")
+            //{
+            //    m_BaseCommands.WriteToLog("Breakpoint");
+            //}
+
+
             // we want to print the interface information  
             // Name Of the Interface + GUID  
             // List of the Components + Metatype (Realization / Usage) + GUID 
             // List of functions returnvalue and parameters 
             // all standard LPS Items 
-            m_WriteExcelFile.WriteToFile((m_FileLineNumer - 1), 9, elem.Notes);
             
-            System.Diagnostics.Debug.WriteLine(elem.Name + "," + elem.ElementGUID);
+            String s= "'"+elem.Notes; // if the note has an "=" in the beginning this leads to a crash so this improvement here is needed
+            m_WriteExcelFile.WriteToFile((m_FileLineNumer - 1), 9, s); 
+            //elem.Notes writing lead to an exception on "IoHwAb_AncMic" Interface 
+            // the note content is this ============================================================================= =======                       CONSTANTS  &  TYPES                       ======= =============================================================================
+            // no clue at the moment what is the issue, I guess it is the "=" this is critical to add to an Excel cell, since note is not used at the moment I remove the feature here
 
+
+            System.Diagnostics.Debug.WriteLine(elem.Name + "," + elem.ElementGUID);
+            m_BaseCommands.WriteToLog("Exporting Interface:" + elem.Name);
             
             // get the links to the components 
 
@@ -241,48 +254,67 @@ namespace RB_EA_LPSGen
                 classNome = curRepo.GetElementByID(connector.ClientID);
 
                 System.Diagnostics.Debug.WriteLine(connector.MetaType);
+                //m_BaseCommands.WriteToLog("ComponentName: " + classNome.Name);
+                //m_BaseCommands.WriteToLog("ConnectorType: "+ connector.MetaType);
+
+
+
+
+
                 System.Diagnostics.Debug.WriteLine((connector.MetaType == "Realisation") | (connector.MetaType == "Usage"));
-
-                if ((connector.MetaType == "Realisation") | (connector.MetaType == "Usage"))
+                // if (classNome.Name != elem.Name) This does not work because sometimes the Interface has the same name as the Component e.g. IoHwAb, IoHwAb_PVTest_Dio, SERVICE.VariantHandler
+                 
                 {
-                    System.Diagnostics.Debug.WriteLine(connector.MetaType + "," + classNome.Name + "," + classNome.ElementGUID);
-                    m_WriteExcelFile.WriteToFile(m_FileLineNumer, 2, classNome.Name);
-                    m_WriteExcelFile.WriteToFile(m_FileLineNumer, 3, connector.MetaType);
-                    m_WriteExcelFile.WriteToFile(m_FileLineNumer, 4, classNome.ElementGUID);
 
-                    m_FileLineNumer++;
+                    if (((connector.MetaType == "Realisation") | (connector.MetaType == "Usage")) && classNome.Type == "Component") 
+                    {
+
+                        m_BaseCommands.WriteToLog("Export Interface Component user oder realizer "+connector.MetaType + "," + classNome.Name + "," + classNome.ElementGUID + " Type " + classNome.Type);
+                        
+                        m_WriteExcelFile.WriteToFile(m_FileLineNumer, 2, classNome.Name);
+                        m_WriteExcelFile.WriteToFile(m_FileLineNumer, 3, connector.MetaType);
+                        m_WriteExcelFile.WriteToFile(m_FileLineNumer, 4, (classNome.ElementGUID + elem.ElementGUID));
+                        //m_WriteExcelFile.WriteToFile(m_FileLineNumer, 5, elem.ElementGUID);
+                        m_FileLineNumer++;
+                      
+
+
+
+
+
+                        int methodcount = elem.MethodsEx.Count;
+                        int parametercount;
+                        EA.Method method;
+                        EA.Collection collection;
+                        EA.Parameter parameter;
+                        // get the methods
+                        for (short i = 0; i < methodcount; i++)
+                        {
+                            method = (EA.Method)elem.Methods.GetAt(i);
+                            System.Diagnostics.Debug.WriteLine(method.Name + " ");
+                            collection = method.Parameters;
+                            parametercount = collection.Count;
+                            m_WriteExcelFile.WriteToFile(m_FileLineNumer, 3, "method " + (i + 1));
+                            m_WriteExcelFile.WriteToFile(m_FileLineNumer, 2, method.Name);
+                            m_WriteExcelFile.WriteToFile(m_FileLineNumer, 4, (method.MethodGUID + classNome.ElementGUID));
+                            //m_WriteExcelFile.WriteToFile(m_FileLineNumer, 5, classNome.ElementGUID);
+                            m_FileLineNumer++;
+                            // get the method parameters 
+                            /*
+                            for (short j = 0; j < parametercount; j++)
+                            {
+                                parameter = (EA.Parameter)collection.GetAt(j);
+                                System.Diagnostics.Debug.Write(parameter.Name + " ");
+                                System.Diagnostics.Debug.Write(parameter.Type);
+                                System.Diagnostics.Debug.WriteLine("");
+                            }
+                            */
+
+                        }
+                    }
                 }
             }
 
-                int methodcount = elem.MethodsEx.Count;
-                int parametercount;
-                EA.Method method;
-                EA.Collection collection;
-                EA.Parameter parameter;
-                // get the methods
-                for (short i = 0; i < methodcount; i++)
-                {
-                    method = (EA.Method)elem.Methods.GetAt(i);
-                    System.Diagnostics.Debug.WriteLine(method.Name + " ");
-                    collection = method.Parameters;
-                    parametercount = collection.Count;
-                    m_WriteExcelFile.WriteToFile(m_FileLineNumer, 3, "method " + (i+1));
-                    m_WriteExcelFile.WriteToFile(m_FileLineNumer, 2, method.Name);
-                    m_WriteExcelFile.WriteToFile(m_FileLineNumer, 4, method.MethodGUID);
-                    m_FileLineNumer++;
-                    // get the method parameters 
-                    /*
-                    for (short j = 0; j < parametercount; j++)
-                    {
-                        parameter = (EA.Parameter)collection.GetAt(j);
-                        System.Diagnostics.Debug.Write(parameter.Name + " ");
-                        System.Diagnostics.Debug.Write(parameter.Type);
-                        System.Diagnostics.Debug.WriteLine("");
-                    }
-                    */
-
-                }
-            
      }
 
         
@@ -294,6 +326,7 @@ namespace RB_EA_LPSGen
             bool fTaggedValueFound = false;
             bool fDiagramListFound = false;
             m_BaseCommands.WriteToLog("doWithElem: Level: " + m_level + ", Name:" + elem.Name + ", Type: " + elem.Type + "\n");
+
 
 
             if ((elem.Type == "Component") || (elem.Type == "Artifact") || (elem.Type == "ExecutionEnvironment") || (elem.Type == "Interface"))

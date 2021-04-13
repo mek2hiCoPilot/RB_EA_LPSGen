@@ -137,7 +137,7 @@ namespace RB_EA_LPSGen
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(224, 16);
             this.label1.TabIndex = 1;
-            this.label1.Text = "EA LPS Add-In";
+            this.label1.Text = "EA LPS + Interface Export Add-In";
             // 
             // AboutForm
             // 

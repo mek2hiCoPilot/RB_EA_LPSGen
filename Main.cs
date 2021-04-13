@@ -40,7 +40,7 @@ namespace RB_EA_LPSGen
                     return "-&RB_EA_LPSGen";
                 case "-&RB_EA_LPSGen":
                     //string[] ar = { "&Export LPS", "&Import LPS", "&Report Diagram Info",/*"&Compare Data", "&Create new Elements",*/ "-", "Check database", "Check product declarations", "Check source code", "Found last changes", "Tag maintenance", "Color Diagram", "-", "About..." };
-                    string[] ar = { /*"&Export LPS",*/ "&Export LPS V2.0", "About..."}; // mek2hi: removed all other items becasue I will no maintain them and I think many of them are outdated
+                    string[] ar = { /*"&Export LPS",*/ "&Export LPS V2.1", "About..."}; // mek2hi: added Interface Export support
 
                     return ar;
             }
@@ -89,7 +89,7 @@ namespace RB_EA_LPSGen
                     lpsexp.doExport(m_LPSItem);
                     break;
 
-                case "&Export LPS V2.0":
+                case "&Export LPS V2.1":
                     LpsExport_2 lpsexp_2 = new LpsExport_2(Repository); //mek2hi: this is the only existing entry in the new list 
                     lpsexp_2.doExport(m_LPSItem_2);
                     break;
