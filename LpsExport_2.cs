@@ -282,7 +282,8 @@ namespace RB_EA_LPSGen
 
 
 
-                        int methodcount = elem.MethodsEx.Count;
+                        int methodcount = elem.Methods.Count;
+
                         int parametercount;
                         EA.Method method;
                         EA.Collection collection;
