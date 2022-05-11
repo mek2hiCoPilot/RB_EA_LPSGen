@@ -50,13 +50,24 @@ namespace RB_EA_LPSGen
             m_FileLineNumer = 1;
             m_UsedLevel = 0;
         }
+            
+        /*
+         * Needed for (unit) testing 
+        */
+        public LpsExport_2()
+        {
+             
+        
+        }
+
+
 
         /* Export an LPS from EA to CSV. The resulting csv will be saved as "LPS.csv" on desktop.
          */
         public void doExport(LPSItem_2 LPSSItem_2)
         {
 
-            
+            //testDiagramInfo();
             EA.Package export_package = curRepo.GetTreeSelectedPackage();
             Console.WriteLine(export_package.Name.ToString());
             
@@ -105,81 +116,39 @@ namespace RB_EA_LPSGen
                     m_WriteExcelFile.OpenFile(ExcelFileName, m_LPSItem_2);
 
                     // write Headline
+                    if (export_package.Name.ToString().Equals("Interfaces"))
+                    {
+                        m_WriteExcelFile.WriteToFile(m_FileLineNumer, 1, "Interface");
+                        m_WriteExcelFile.WriteToFile(m_FileLineNumer, 2, "Components");
+                        m_WriteExcelFile.WriteToFile(m_FileLineNumer, 3, "Methods");
+                        m_WriteExcelFile.WriteToFile(m_FileLineNumer, 4, "Component + Interface GUID");
+                        m_WriteExcelFile.WriteToFile(m_FileLineNumer, 5, "Interface GUID"); 
+                        m_WriteExcelFile.WriteToFile(m_FileLineNumer, 6,"GMVCU_Supplier" );
+                        m_WriteExcelFile.WriteToFile(m_FileLineNumer, 7, "GMVCU_Team");
+                        
+
+                    }
+                    else
+                    {
+                     
                     m_WriteExcelFile.WriteToFile(m_FileLineNumer, true, m_LPSItem_2);
-                    m_FileLineNumer++;
+                    }
+                     m_FileLineNumer++;
 
                     //inizializzazione nodi
                     //  Collection nodeCollection = maindiagram.DiagramObjects;
 
                     m_LPS_DiagramElementList.Clear();
-                    /*
-                    int iCounterLink = 0;
 
-                    // check if the user selected to create LPS by Diagram value -> mek2hi removed from latest Version 2 
-                    
-                    if ((m_LPSItem.m_CreateLPS_By_TaggedValue == false) && (export != null))
-                    {
-                        foreach (EA.DiagramLink edge in export.DiagramLinks)
-                        {
-                            iCounterLink++;
-                            m_BaseCommands.WriteToLog("DiagramLink: " + edge.ToString() + ", " + edge.Path.ToString());
-                        }
-
-                        foreach (EA.DiagramObject diagram in export.DiagramObjects)
-                        {
-                            m_LPS_DiagramElementList.Add(diagram.ElementID.ToString());
-                        }
-                        ProcessCompleteRepository(curRepo); //added this here becasue this was always executed in the former implementation 
-                    }
-                    */
                     // check if the user selected to create LPS by tagged value
                     if (m_LPSItem_2.m_CreateLPS_By_TaggedValue)
                     {
-                        // check if the user selected to create LPS starting from the current Diagram
-                        /*
-                        if (m_LPSItem.m_radioButtonFromCurrentDiagram)
-                        
-                        { 
-                            // the current implementation checks if a diagram is selected if not the selection should not be possible but better check here again 
-                            if (export != null)
-                            {
-                                export.Name.ToString(); 
-                                export.PackageID.ToString();
-                                EA.Package package = curRepo.GetPackageByID(export.PackageID);
-                                package.Name.ToString();
-                                m_PackageToStartLPSExportFrom = package;
-                                //* mek2hi if we don't want to do the complete Repository
-                                //* we have to call this method 
-                                ProcessAllPkgs(m_PackageToStartLPSExportFrom);
-                                // and the package we takte from the one where the current Diagram is 
-                            }
-                        } */
+
                          // check if the user selected to create LPS starting from  EA GUID package
                         if (m_LPSItem_2.m_radioButtonFromCurrentPackage)
                         {
                             ProcessAllPkgs(export_package);
-                            /*
-                            if (m_LPSItem_2.m_textBoxEAGUID!="")
-                           {
-                               EA.Package package1 = curRepo.GetPackageByGuid(m_LPSItem_2.m_textBoxEAGUID);
-                               if (package1 != null)
-                               {
-                                   m_PackageToStartLPSExportFrom = package1;
-                                   ProcessAllPkgs(m_PackageToStartLPSExportFrom);
-                               }
-                               else
-                               {
-                                   // show Popup ("The select GUID must be a package");
-                                            
-                               }
-                               
-                           }
-                           else
-                           {
-                               // show Popup EAGUID must not be empty
-                           }    
-                                
-                            */
+
                             
                             }
                         if (m_LPSItem_2.m_radioButtonFromRoot)
@@ -202,6 +171,18 @@ namespace RB_EA_LPSGen
                     NotUsedElements();
                 }
             }
+
+        private void testDiagramInfo()
+        {
+            EA.Diagram export;
+
+
+            //* mek2hi: direct search of the Info package seems to be difficult so we check of the position of the current Diagram as first workaround
+            //*  
+
+            export = curRepo.GetCurrentDiagram();
+            String name = export.Name;
+        }
         
 
 
@@ -219,22 +200,16 @@ namespace RB_EA_LPSGen
 
         public void printInterfaceInformation(EA.Element elem)
         {
-
             
-            //if (elem.Name == "IoHwAb_AncMic")
-            //{
-            //    m_BaseCommands.WriteToLog("Breakpoint");
-            //}
-
-
+            
             // we want to print the interface information  
             // Name Of the Interface + GUID  
             // List of the Components + Metatype (Realization / Usage) + GUID 
             // List of functions returnvalue and parameters 
             // all standard LPS Items 
             
-            String s= "'"+elem.Notes; // if the note has an "=" in the beginning this leads to a crash so this improvement here is needed
-            m_WriteExcelFile.WriteToFile((m_FileLineNumer - 1), 9, s); 
+            //String s= "'"+elem.Notes; // if the note has an "=" in the beginning this leads to a crash so this improvement here is needed
+            //m_WriteExcelFile.WriteToFile((m_FileLineNumer - 1), 9, s); 
             //elem.Notes writing lead to an exception on "IoHwAb_AncMic" Interface 
             // the note content is this ============================================================================= =======                       CONSTANTS  &  TYPES                       ======= =============================================================================
             // no clue at the moment what is the issue, I guess it is the "=" this is critical to add to an Excel cell, since note is not used at the moment I remove the feature here
@@ -254,13 +229,6 @@ namespace RB_EA_LPSGen
                 classNome = curRepo.GetElementByID(connector.ClientID);
 
                 System.Diagnostics.Debug.WriteLine(connector.MetaType);
-                //m_BaseCommands.WriteToLog("ComponentName: " + classNome.Name);
-                //m_BaseCommands.WriteToLog("ConnectorType: "+ connector.MetaType);
-
-
-
-
-
                 System.Diagnostics.Debug.WriteLine((connector.MetaType == "Realisation") | (connector.MetaType == "Usage"));
                 // if (classNome.Name != elem.Name) This does not work because sometimes the Interface has the same name as the Component e.g. IoHwAb, IoHwAb_PVTest_Dio, SERVICE.VariantHandler
                  
@@ -274,7 +242,26 @@ namespace RB_EA_LPSGen
                         m_WriteExcelFile.WriteToFile(m_FileLineNumer, 2, classNome.Name);
                         m_WriteExcelFile.WriteToFile(m_FileLineNumer, 3, connector.MetaType);
                         m_WriteExcelFile.WriteToFile(m_FileLineNumer, 4, (classNome.ElementGUID + elem.ElementGUID));
-                        //m_WriteExcelFile.WriteToFile(m_FileLineNumer, 5, elem.ElementGUID);
+                        m_WriteExcelFile.WriteToFile(m_FileLineNumer, 5, elem.ElementGUID);
+                        
+                        int j = 0;
+                        foreach (EA.TaggedValue theTags in classNome.TaggedValues)
+                        {
+                            if (theTags.Name.Equals("GMVCU_Supplier"))
+                            {
+                               m_WriteExcelFile.WriteToFile(m_FileLineNumer, 6, theTags.Value);
+                               m_BaseCommands.WriteToLog("INTERFACEClientSupplier = " + theTags.Value);
+                            }                            
+                            if (theTags.Name.Equals("GMVCU_Team"))
+                            {
+                               m_WriteExcelFile.WriteToFile(m_FileLineNumer, 7, theTags.Value);
+                               m_BaseCommands.WriteToLog("INTERFACEClientTeam = " + theTags.Value);
+                            }    
+
+ 
+                                
+                            j++;
+                        } 
                         m_FileLineNumer++;
                       
 
@@ -326,7 +313,9 @@ namespace RB_EA_LPSGen
         {
             bool fTaggedValueFound = false;
             bool fDiagramListFound = false;
-            m_BaseCommands.WriteToLog("doWithElem: Level: " + m_level + ", Name:" + elem.Name + ", Type: " + elem.Type + "\n");
+
+
+                m_BaseCommands.WriteToLog("doWithElem: Level: " + m_level + ", Name:" + elem.Name + ", Type: " + elem.Type + "\n");
 
 
 
@@ -421,6 +410,7 @@ namespace RB_EA_LPSGen
 
             m_ProgressForm.vUpdateProgress("Exporting: ", true);
         }
+
 
         public override void doWritePkgInfo(EA.Package pkg)
         {
