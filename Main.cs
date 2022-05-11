@@ -40,7 +40,7 @@ namespace RB_EA_LPSGen
                     return "-&RB_EA_LPSGen";
                 case "-&RB_EA_LPSGen":
                     //string[] ar = { "&Export LPS", "&Import LPS", "&Report Diagram Info",/*"&Compare Data", "&Create new Elements",*/ "-", "Check database", "Check product declarations", "Check source code", "Found last changes", "Tag maintenance", "Color Diagram", "-", "About..." };
-                    string[] ar = { /*"&Export LPS",*/ "&Export LPS V2.2", "About..."}; // mek2hi: improved Interface Export corrected Headerline and added supplier and Team from teh components into diagram
+                    string[] ar = { /*"&Export LPS",*/ "&Export LPS V2.2", "About..."}; // mek2hi: improved Interface Export corrected Headerline and added supplier and Team from the components into the interface Export
 
                     return ar;
             }
