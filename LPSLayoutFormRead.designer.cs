@@ -63,6 +63,8 @@ namespace RB_EA_LPSGen
             this.rbColumnPath = new System.Windows.Forms.CheckBox();
             this.rbColumnNumbering = new System.Windows.Forms.CheckBox();
             this.rbColumnTaggedValueText1 = new System.Windows.Forms.TextBox();
+            this.m_LPS_FilterContent = new System.Windows.Forms.TextBox();
+            this.m_LPS_FilterCheckBox = new System.Windows.Forms.CheckBox();
             this.groupBox2.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
@@ -78,7 +80,7 @@ namespace RB_EA_LPSGen
             // bStart
             // 
             this.bStart.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.bStart.Location = new System.Drawing.Point(47, 508);
+            this.bStart.Location = new System.Drawing.Point(47, 538);
             this.bStart.Name = "bStart";
             this.bStart.Size = new System.Drawing.Size(75, 23);
             this.bStart.TabIndex = 10;
@@ -88,7 +90,7 @@ namespace RB_EA_LPSGen
             // bCancel
             // 
             this.bCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.bCancel.Location = new System.Drawing.Point(155, 508);
+            this.bCancel.Location = new System.Drawing.Point(155, 538);
             this.bCancel.Name = "bCancel";
             this.bCancel.Size = new System.Drawing.Size(75, 23);
             this.bCancel.TabIndex = 11;
@@ -140,6 +142,8 @@ namespace RB_EA_LPSGen
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.m_LPS_FilterContent);
+            this.groupBox1.Controls.Add(this.m_LPS_FilterCheckBox);
             this.groupBox1.Controls.Add(this.rbColumnName);
             this.groupBox1.Controls.Add(this.rbCreateByTaggedValue_Tag);
             this.groupBox1.Controls.Add(this.rbColumnLPS_ID);
@@ -169,7 +173,7 @@ namespace RB_EA_LPSGen
             this.groupBox1.Controls.Add(this.rbColumnTaggedValueText1);
             this.groupBox1.Location = new System.Drawing.Point(12, 116);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(260, 386);
+            this.groupBox1.Size = new System.Drawing.Size(260, 416);
             this.groupBox1.TabIndex = 14;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "LPS columns";
@@ -196,14 +200,14 @@ namespace RB_EA_LPSGen
             // 
             // rbColumnTaggedValueText10
             // 
-            this.rbColumnTaggedValueText10.Location = new System.Drawing.Point(115, 358);
+            this.rbColumnTaggedValueText10.Location = new System.Drawing.Point(115, 384);
             this.rbColumnTaggedValueText10.Name = "rbColumnTaggedValueText10";
             this.rbColumnTaggedValueText10.Size = new System.Drawing.Size(133, 20);
             this.rbColumnTaggedValueText10.TabIndex = 45;
             // 
             // rbColumnTaggedValueText9
             // 
-            this.rbColumnTaggedValueText9.Location = new System.Drawing.Point(115, 335);
+            this.rbColumnTaggedValueText9.Location = new System.Drawing.Point(115, 361);
             this.rbColumnTaggedValueText9.Name = "rbColumnTaggedValueText9";
             this.rbColumnTaggedValueText9.Size = new System.Drawing.Size(133, 20);
             this.rbColumnTaggedValueText9.TabIndex = 44;
@@ -211,7 +215,7 @@ namespace RB_EA_LPSGen
             // rbColumnTaggedValue10
             // 
             this.rbColumnTaggedValue10.AutoSize = true;
-            this.rbColumnTaggedValue10.Location = new System.Drawing.Point(16, 361);
+            this.rbColumnTaggedValue10.Location = new System.Drawing.Point(16, 387);
             this.rbColumnTaggedValue10.Name = "rbColumnTaggedValue10";
             this.rbColumnTaggedValue10.Size = new System.Drawing.Size(93, 17);
             this.rbColumnTaggedValue10.TabIndex = 43;
@@ -221,7 +225,7 @@ namespace RB_EA_LPSGen
             // rbColumnTaggedValue9
             // 
             this.rbColumnTaggedValue9.AutoSize = true;
-            this.rbColumnTaggedValue9.Location = new System.Drawing.Point(17, 338);
+            this.rbColumnTaggedValue9.Location = new System.Drawing.Point(17, 364);
             this.rbColumnTaggedValue9.Name = "rbColumnTaggedValue9";
             this.rbColumnTaggedValue9.Size = new System.Drawing.Size(93, 17);
             this.rbColumnTaggedValue9.TabIndex = 42;
@@ -230,49 +234,49 @@ namespace RB_EA_LPSGen
             // 
             // rbColumnTaggedValueText8
             // 
-            this.rbColumnTaggedValueText8.Location = new System.Drawing.Point(115, 312);
+            this.rbColumnTaggedValueText8.Location = new System.Drawing.Point(115, 338);
             this.rbColumnTaggedValueText8.Name = "rbColumnTaggedValueText8";
             this.rbColumnTaggedValueText8.Size = new System.Drawing.Size(133, 20);
             this.rbColumnTaggedValueText8.TabIndex = 41;
             // 
             // rbColumnTaggedValueText7
             // 
-            this.rbColumnTaggedValueText7.Location = new System.Drawing.Point(115, 289);
+            this.rbColumnTaggedValueText7.Location = new System.Drawing.Point(115, 315);
             this.rbColumnTaggedValueText7.Name = "rbColumnTaggedValueText7";
             this.rbColumnTaggedValueText7.Size = new System.Drawing.Size(133, 20);
             this.rbColumnTaggedValueText7.TabIndex = 40;
             // 
             // rbColumnTaggedValueText6
             // 
-            this.rbColumnTaggedValueText6.Location = new System.Drawing.Point(115, 266);
+            this.rbColumnTaggedValueText6.Location = new System.Drawing.Point(115, 292);
             this.rbColumnTaggedValueText6.Name = "rbColumnTaggedValueText6";
             this.rbColumnTaggedValueText6.Size = new System.Drawing.Size(133, 20);
             this.rbColumnTaggedValueText6.TabIndex = 39;
             // 
             // rbColumnTaggedValueText5
             // 
-            this.rbColumnTaggedValueText5.Location = new System.Drawing.Point(115, 243);
+            this.rbColumnTaggedValueText5.Location = new System.Drawing.Point(115, 269);
             this.rbColumnTaggedValueText5.Name = "rbColumnTaggedValueText5";
             this.rbColumnTaggedValueText5.Size = new System.Drawing.Size(133, 20);
             this.rbColumnTaggedValueText5.TabIndex = 38;
             // 
             // rbColumnTaggedValueText4
             // 
-            this.rbColumnTaggedValueText4.Location = new System.Drawing.Point(115, 220);
+            this.rbColumnTaggedValueText4.Location = new System.Drawing.Point(115, 246);
             this.rbColumnTaggedValueText4.Name = "rbColumnTaggedValueText4";
             this.rbColumnTaggedValueText4.Size = new System.Drawing.Size(133, 20);
             this.rbColumnTaggedValueText4.TabIndex = 37;
             // 
             // rbColumnTaggedValueText3
             // 
-            this.rbColumnTaggedValueText3.Location = new System.Drawing.Point(115, 198);
+            this.rbColumnTaggedValueText3.Location = new System.Drawing.Point(115, 224);
             this.rbColumnTaggedValueText3.Name = "rbColumnTaggedValueText3";
             this.rbColumnTaggedValueText3.Size = new System.Drawing.Size(133, 20);
             this.rbColumnTaggedValueText3.TabIndex = 36;
             // 
             // rbColumnTaggedValueText2
             // 
-            this.rbColumnTaggedValueText2.Location = new System.Drawing.Point(115, 174);
+            this.rbColumnTaggedValueText2.Location = new System.Drawing.Point(115, 200);
             this.rbColumnTaggedValueText2.Name = "rbColumnTaggedValueText2";
             this.rbColumnTaggedValueText2.Size = new System.Drawing.Size(133, 20);
             this.rbColumnTaggedValueText2.TabIndex = 35;
@@ -280,7 +284,7 @@ namespace RB_EA_LPSGen
             // rbColumnTaggedValue8
             // 
             this.rbColumnTaggedValue8.AutoSize = true;
-            this.rbColumnTaggedValue8.Location = new System.Drawing.Point(17, 315);
+            this.rbColumnTaggedValue8.Location = new System.Drawing.Point(17, 341);
             this.rbColumnTaggedValue8.Name = "rbColumnTaggedValue8";
             this.rbColumnTaggedValue8.Size = new System.Drawing.Size(93, 17);
             this.rbColumnTaggedValue8.TabIndex = 34;
@@ -290,7 +294,7 @@ namespace RB_EA_LPSGen
             // rbColumnTaggedValue7
             // 
             this.rbColumnTaggedValue7.AutoSize = true;
-            this.rbColumnTaggedValue7.Location = new System.Drawing.Point(17, 292);
+            this.rbColumnTaggedValue7.Location = new System.Drawing.Point(17, 318);
             this.rbColumnTaggedValue7.Name = "rbColumnTaggedValue7";
             this.rbColumnTaggedValue7.Size = new System.Drawing.Size(93, 17);
             this.rbColumnTaggedValue7.TabIndex = 33;
@@ -300,7 +304,7 @@ namespace RB_EA_LPSGen
             // rbColumnTaggedValue6
             // 
             this.rbColumnTaggedValue6.AutoSize = true;
-            this.rbColumnTaggedValue6.Location = new System.Drawing.Point(17, 269);
+            this.rbColumnTaggedValue6.Location = new System.Drawing.Point(17, 295);
             this.rbColumnTaggedValue6.Name = "rbColumnTaggedValue6";
             this.rbColumnTaggedValue6.Size = new System.Drawing.Size(93, 17);
             this.rbColumnTaggedValue6.TabIndex = 32;
@@ -310,7 +314,7 @@ namespace RB_EA_LPSGen
             // rbColumnTaggedValue5
             // 
             this.rbColumnTaggedValue5.AutoSize = true;
-            this.rbColumnTaggedValue5.Location = new System.Drawing.Point(17, 246);
+            this.rbColumnTaggedValue5.Location = new System.Drawing.Point(17, 272);
             this.rbColumnTaggedValue5.Name = "rbColumnTaggedValue5";
             this.rbColumnTaggedValue5.Size = new System.Drawing.Size(93, 17);
             this.rbColumnTaggedValue5.TabIndex = 31;
@@ -320,7 +324,7 @@ namespace RB_EA_LPSGen
             // rbColumnTaggedValue4
             // 
             this.rbColumnTaggedValue4.AutoSize = true;
-            this.rbColumnTaggedValue4.Location = new System.Drawing.Point(17, 223);
+            this.rbColumnTaggedValue4.Location = new System.Drawing.Point(17, 249);
             this.rbColumnTaggedValue4.Name = "rbColumnTaggedValue4";
             this.rbColumnTaggedValue4.Size = new System.Drawing.Size(93, 17);
             this.rbColumnTaggedValue4.TabIndex = 30;
@@ -330,7 +334,7 @@ namespace RB_EA_LPSGen
             // rbColumnTaggedValue3
             // 
             this.rbColumnTaggedValue3.AutoSize = true;
-            this.rbColumnTaggedValue3.Location = new System.Drawing.Point(17, 200);
+            this.rbColumnTaggedValue3.Location = new System.Drawing.Point(17, 226);
             this.rbColumnTaggedValue3.Name = "rbColumnTaggedValue3";
             this.rbColumnTaggedValue3.Size = new System.Drawing.Size(93, 17);
             this.rbColumnTaggedValue3.TabIndex = 29;
@@ -340,7 +344,7 @@ namespace RB_EA_LPSGen
             // rbColumnTaggedValue2
             // 
             this.rbColumnTaggedValue2.AutoSize = true;
-            this.rbColumnTaggedValue2.Location = new System.Drawing.Point(17, 177);
+            this.rbColumnTaggedValue2.Location = new System.Drawing.Point(17, 203);
             this.rbColumnTaggedValue2.Name = "rbColumnTaggedValue2";
             this.rbColumnTaggedValue2.Size = new System.Drawing.Size(93, 17);
             this.rbColumnTaggedValue2.TabIndex = 28;
@@ -350,7 +354,7 @@ namespace RB_EA_LPSGen
             // rbColumnTaggedValue1
             // 
             this.rbColumnTaggedValue1.AutoSize = true;
-            this.rbColumnTaggedValue1.Location = new System.Drawing.Point(17, 154);
+            this.rbColumnTaggedValue1.Location = new System.Drawing.Point(17, 180);
             this.rbColumnTaggedValue1.Name = "rbColumnTaggedValue1";
             this.rbColumnTaggedValue1.Size = new System.Drawing.Size(93, 17);
             this.rbColumnTaggedValue1.TabIndex = 27;
@@ -360,7 +364,7 @@ namespace RB_EA_LPSGen
             // rbColumnNotes
             // 
             this.rbColumnNotes.AutoSize = true;
-            this.rbColumnNotes.Location = new System.Drawing.Point(17, 131);
+            this.rbColumnNotes.Location = new System.Drawing.Point(17, 157);
             this.rbColumnNotes.Name = "rbColumnNotes";
             this.rbColumnNotes.Size = new System.Drawing.Size(54, 17);
             this.rbColumnNotes.TabIndex = 26;
@@ -370,7 +374,7 @@ namespace RB_EA_LPSGen
             // rbColumnElementID
             // 
             this.rbColumnElementID.AutoSize = true;
-            this.rbColumnElementID.Location = new System.Drawing.Point(17, 108);
+            this.rbColumnElementID.Location = new System.Drawing.Point(17, 134);
             this.rbColumnElementID.Name = "rbColumnElementID";
             this.rbColumnElementID.Size = new System.Drawing.Size(95, 17);
             this.rbColumnElementID.TabIndex = 25;
@@ -380,7 +384,7 @@ namespace RB_EA_LPSGen
             // rbColumnPath
             // 
             this.rbColumnPath.AutoSize = true;
-            this.rbColumnPath.Location = new System.Drawing.Point(17, 85);
+            this.rbColumnPath.Location = new System.Drawing.Point(17, 111);
             this.rbColumnPath.Name = "rbColumnPath";
             this.rbColumnPath.Size = new System.Drawing.Size(106, 17);
             this.rbColumnPath.TabIndex = 24;
@@ -399,16 +403,35 @@ namespace RB_EA_LPSGen
             // 
             // rbColumnTaggedValueText1
             // 
-            this.rbColumnTaggedValueText1.Location = new System.Drawing.Point(115, 152);
+            this.rbColumnTaggedValueText1.Location = new System.Drawing.Point(115, 178);
             this.rbColumnTaggedValueText1.Name = "rbColumnTaggedValueText1";
             this.rbColumnTaggedValueText1.Size = new System.Drawing.Size(133, 20);
             this.rbColumnTaggedValueText1.TabIndex = 6;
+            // 
+            // m_LPS_FilterContent
+            // 
+            this.m_LPS_FilterContent.Location = new System.Drawing.Point(116, 83);
+            this.m_LPS_FilterContent.Name = "m_LPS_FilterContent";
+            this.m_LPS_FilterContent.Size = new System.Drawing.Size(133, 20);
+            this.m_LPS_FilterContent.TabIndex = 48;
+            this.m_LPS_FilterContent.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            // 
+            // m_LPS_FilterCheckBox
+            // 
+            this.m_LPS_FilterCheckBox.AutoSize = true;
+            this.m_LPS_FilterCheckBox.Location = new System.Drawing.Point(18, 86);
+            this.m_LPS_FilterCheckBox.Name = "m_LPS_FilterCheckBox";
+            this.m_LPS_FilterCheckBox.Size = new System.Drawing.Size(71, 17);
+            this.m_LPS_FilterCheckBox.TabIndex = 49;
+            this.m_LPS_FilterCheckBox.Text = "LPS Filter";
+            this.m_LPS_FilterCheckBox.UseVisualStyleBackColor = true;
+            this.m_LPS_FilterCheckBox.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
             // 
             // LPSLayoutFormRead
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(284, 543);
+            this.ClientSize = new System.Drawing.Size(284, 569);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.bCancel);
@@ -462,5 +485,7 @@ namespace RB_EA_LPSGen
         private System.Windows.Forms.CheckBox rbColumnLPS_ID;
         private System.Windows.Forms.TextBox rbCreateByTaggedValue_Tag;
         private System.Windows.Forms.CheckBox rbColumnName;
+        private System.Windows.Forms.TextBox m_LPS_FilterContent;
+        private System.Windows.Forms.CheckBox m_LPS_FilterCheckBox;
     }
 }

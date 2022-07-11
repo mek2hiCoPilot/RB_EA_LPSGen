@@ -13,7 +13,7 @@ namespace RB_EA_LPSGen
     public class LpsExport_2 : EATreeWalk 
     {
         ProgressForm m_ProgressForm; // a global used progress popup
-        EA.Repository curRepo;      // the repo to work on. Needs to be given on instanciation
+        EA.Repository m_curRepo;      // the repo to work on. Needs to be given on instanciation
         private EAControl m_BaseCommands = new EAControl();
         private ArrayList m_ProcessedIDs = new ArrayList();
 
@@ -23,6 +23,7 @@ namespace RB_EA_LPSGen
 
         private int m_UsedLevel = 0;
         private LPSItem_2 m_LPSItem_2 = new LPSItem_2();
+                
 
         public const string SEPARTOR = ";";
   
@@ -43,7 +44,7 @@ namespace RB_EA_LPSGen
          */
         public LpsExport_2(EA.Repository Repository) 
         {
-            curRepo = Repository;
+            m_curRepo = Repository;
             m_BaseCommands.SetRepository(Repository);
             SetRepository(Repository);
  
@@ -56,7 +57,7 @@ namespace RB_EA_LPSGen
         */
         public LpsExport_2()
         {
-             
+            m_FileLineNumer = 1;
         
         }
 
@@ -64,11 +65,12 @@ namespace RB_EA_LPSGen
 
         /* Export an LPS from EA to CSV. The resulting csv will be saved as "LPS.csv" on desktop.
          */
-        public void doExport(LPSItem_2 LPSSItem_2)
+        //public void doExport(LPSItem_2 LPSSItem_2)
+        public void doExport()
         {
 
             //testDiagramInfo();
-            EA.Package export_package = curRepo.GetTreeSelectedPackage();
+            EA.Package export_package = m_curRepo.GetTreeSelectedPackage();
             Console.WriteLine(export_package.Name.ToString());
             
             // Tasks
@@ -86,10 +88,10 @@ namespace RB_EA_LPSGen
             if (export_package != null)
             {
                 // show diagram modifications dialog with diagram
-                LpsForm = new LPSLayoutFormWrite_2(LPSSItem_2, export_package.Name.ToString());
+                LpsForm = new LPSLayoutFormWrite_2(m_LPSItem_2, export_package.Name.ToString());
             }else{
                // show diagram modifications dialog with diagram
-                LpsForm = new LPSLayoutFormWrite_2(LPSSItem_2, null);
+                LpsForm = new LPSLayoutFormWrite_2(m_LPSItem_2, null);
             }
 
             if (LpsForm != null)
@@ -118,14 +120,7 @@ namespace RB_EA_LPSGen
                     // write Headline
                     if (export_package.Name.ToString().Equals("Interfaces"))
                     {
-                        m_WriteExcelFile.WriteToFile(m_FileLineNumer, 1, "Interface");
-                        m_WriteExcelFile.WriteToFile(m_FileLineNumer, 2, "Components");
-                        m_WriteExcelFile.WriteToFile(m_FileLineNumer, 3, "Methods");
-                        m_WriteExcelFile.WriteToFile(m_FileLineNumer, 4, "Component + Interface GUID");
-                        m_WriteExcelFile.WriteToFile(m_FileLineNumer, 5, "Interface GUID"); 
-                        m_WriteExcelFile.WriteToFile(m_FileLineNumer, 6,"GMVCU_Supplier" );
-                        m_WriteExcelFile.WriteToFile(m_FileLineNumer, 7, "GMVCU_Team");
-                        
+                        writeInterfaceHeadline(m_WriteExcelFile);
 
                     }
                     else
@@ -141,7 +136,8 @@ namespace RB_EA_LPSGen
                     m_LPS_DiagramElementList.Clear();
 
                     // check if the user selected to create LPS by tagged value
-                    if (m_LPSItem_2.m_CreateLPS_By_TaggedValue)
+                    // should be removed see RB_EA_LPS_GEN Plans_CU1 
+                    //if (m_LPSItem_2.m_CreateLPS_By_TaggedValue)
                     {
 
                          // check if the user selected to create LPS starting from  EA GUID package
@@ -153,7 +149,7 @@ namespace RB_EA_LPSGen
                             }
                         if (m_LPSItem_2.m_radioButtonFromRoot)
                         {
-                            ProcessCompleteRepository(curRepo);   
+                            ProcessCompleteRepository(m_curRepo);   
                         
                         }
                         }
@@ -168,9 +164,20 @@ namespace RB_EA_LPSGen
                     // close progress popup
                     m_ProgressForm.Dispose();
 
-                    NotUsedElements();
+                //NotUsedElements();
                 }
             }
+
+        private void writeInterfaceHeadline(WriteToFile writeToFile)
+        {
+            writeToFile.WriteToFile(m_FileLineNumer, 1, "Interface");
+            writeToFile.WriteToFile(m_FileLineNumer, 2, "Components");
+            writeToFile.WriteToFile(m_FileLineNumer, 3, "Methods");
+            writeToFile.WriteToFile(m_FileLineNumer, 4, "Component + Interface GUID");
+            writeToFile.WriteToFile(m_FileLineNumer, 5, "Interface GUID");
+            writeToFile.WriteToFile(m_FileLineNumer, 6, "GMVCU_Supplier");
+            writeToFile.WriteToFile(m_FileLineNumer, 7, "GMVCU_Team");
+        }
 
         private void testDiagramInfo()
         {
@@ -180,7 +187,7 @@ namespace RB_EA_LPSGen
             //* mek2hi: direct search of the Info package seems to be difficult so we check of the position of the current Diagram as first workaround
             //*  
 
-            export = curRepo.GetCurrentDiagram();
+            export = m_curRepo.GetCurrentDiagram();
             String name = export.Name;
         }
         
@@ -198,93 +205,123 @@ namespace RB_EA_LPSGen
         {
         }
 
-        public void printInterfaceInformation(EA.Element elem)
+
+        public bool filterOnTagBase(EA.Element interfaceComponent)
         {
-            
-            
-            // we want to print the interface information  
-            // Name Of the Interface + GUID  
-            // List of the Components + Metatype (Realization / Usage) + GUID 
-            // List of functions returnvalue and parameters 
-            // all standard LPS Items 
-            
-            //String s= "'"+elem.Notes; // if the note has an "=" in the beginning this leads to a crash so this improvement here is needed
-            //m_WriteExcelFile.WriteToFile((m_FileLineNumer - 1), 9, s); 
-            //elem.Notes writing lead to an exception on "IoHwAb_AncMic" Interface 
-            // the note content is this ============================================================================= =======                       CONSTANTS  &  TYPES                       ======= =============================================================================
-            // no clue at the moment what is the issue, I guess it is the "=" this is critical to add to an Excel cell, since note is not used at the moment I remove the feature here
+            foreach (EA.TaggedValue theTags in interfaceComponent.TaggedValues)
+            {
+                if (theTags.Name.Equals("GMVCU_Team"))
+                {
+                   if ( theTags.Value.Equals("Audio"))
+                    {
+                        return false;
+                    }
+            }
 
 
-            System.Diagnostics.Debug.WriteLine(elem.Name + "," + elem.ElementGUID);
-            m_BaseCommands.WriteToLog("Exporting Interface:" + elem.Name);
-            
-            // get the links to the components 
+            }
+            return true;
+        }
+        
+        
 
-            EA.Collection connectorcollection = elem.Connectors;
+
+        public void exportInterfaceInformation(EA.Element a_interface, WriteToFile wtf)
+        {
+            /*
+             * Safe Guard
+             * */
+
+            if (!a_interface.Type.Equals("Interface")) // if it is not an interface go home 
+            {
+                m_BaseCommands.WriteToLog("ERROR:" + a_interface.Name + " is NOT AN INTERFACE");
+                return; 
+            }
+
+            if (a_interface.Name.Equals("gnss_public_interface"))
+            {
+                m_BaseCommands.WriteToLog("");
+            }
+
+            System.Diagnostics.Debug.WriteLine(a_interface.Name + "," + a_interface.ElementGUID);
+            m_BaseCommands.WriteToLog("Exporting Interface:" + a_interface.Name);
+            
+            EA.Collection connectorcollection = a_interface.Connectors;
             EA.Connector connector;
-            EA.Element classNome;
+            EA.Element interfaceComponentTemp;
+
+            EA.Element interfaceComponent;
             for (short c = 0; c < connectorcollection.Count; c++)
             {
                 connector = (EA.Connector)connectorcollection.GetAt(c);
-                classNome = curRepo.GetElementByID(connector.ClientID);
 
+
+                /**
+                 * The next part is not sufficient depending on from which Element to which Element the connection is done the roles are changing
+                 * Means it depeneds on if the connection is done from Component to Interface or from interface to Component
+                 * The better way is to get the client and the server and then to check which one is the interface and which one is the component and only the component should be used further
+                */
+                interfaceComponentTemp = m_curRepo.GetElementByID(connector.ClientID);
+                if (interfaceComponentTemp.Type.Equals("Component"))
+                {
+                    interfaceComponent = interfaceComponentTemp;
+                }
+                else
+                {
+                    interfaceComponent = m_curRepo.GetElementByID(connector.SupplierID); 
+                }
+                
                 System.Diagnostics.Debug.WriteLine(connector.MetaType);
+                
                 System.Diagnostics.Debug.WriteLine((connector.MetaType == "Realisation") | (connector.MetaType == "Usage"));
                 // if (classNome.Name != elem.Name) This does not work because sometimes the Interface has the same name as the Component e.g. IoHwAb, IoHwAb_PVTest_Dio, SERVICE.VariantHandler
-                 
-                {
 
-                    if (((connector.MetaType == "Realisation") | (connector.MetaType == "Usage")) && classNome.Type == "Component") 
+                {
+                    m_BaseCommands.WriteToLog("Current Checked Interface Component user oder realizer " + connector.MetaType + "," + interfaceComponent.Name + "," + interfaceComponent.ElementGUID + " Type " + interfaceComponent.Type);
+
+                    if (((connector.MetaType == "Realisation") 
+                        |(connector.MetaType == "Usage")) 
+                        && interfaceComponent.Type == "Component"
+                        && isfLPS_ID_Filter_ActivatedAndMatchesAndNoTwoDifferentLPS_IDS_AreIn(interfaceComponent)/*&& filterOnTagBase(interfaceComponent)*/)
+                        //&& checkIfLPS_ID_Filter_isActivatedAndMatches(interfaceComponent)/*&& filterOnTagBase(interfaceComponent)*/)
+
                     {
 
-                        m_BaseCommands.WriteToLog("Export Interface Component user oder realizer "+connector.MetaType + "," + classNome.Name + "," + classNome.ElementGUID + " Type " + classNome.Type);
-                        
-                        m_WriteExcelFile.WriteToFile(m_FileLineNumer, 2, classNome.Name);
-                        m_WriteExcelFile.WriteToFile(m_FileLineNumer, 3, connector.MetaType);
-                        m_WriteExcelFile.WriteToFile(m_FileLineNumer, 4, (classNome.ElementGUID + elem.ElementGUID));
-                        m_WriteExcelFile.WriteToFile(m_FileLineNumer, 5, elem.ElementGUID);
-                        
-                        int j = 0;
-                        foreach (EA.TaggedValue theTags in classNome.TaggedValues)
-                        {
-                            if (theTags.Name.Equals("GMVCU_Supplier"))
-                            {
-                               m_WriteExcelFile.WriteToFile(m_FileLineNumer, 6, theTags.Value);
-                               m_BaseCommands.WriteToLog("INTERFACEClientSupplier = " + theTags.Value);
-                            }                            
-                            if (theTags.Name.Equals("GMVCU_Team"))
-                            {
-                               m_WriteExcelFile.WriteToFile(m_FileLineNumer, 7, theTags.Value);
-                               m_BaseCommands.WriteToLog("INTERFACEClientTeam = " + theTags.Value);
-                            }    
+                        m_BaseCommands.WriteToLog("Export Interface Component user oder realizer " + connector.MetaType + "," + interfaceComponent.Name + "," + interfaceComponent.ElementGUID + " Type " + interfaceComponent.Type);
 
- 
-                                
-                            j++;
-                        } 
+                        wtf.WriteToFile(m_FileLineNumer, 2, interfaceComponent.Name);
+                        wtf.WriteToFile(m_FileLineNumer, 3, connector.MetaType);
+                        wtf.WriteToFile(m_FileLineNumer, 4, (interfaceComponent.ElementGUID + a_interface.ElementGUID));
+                        wtf.WriteToFile(m_FileLineNumer, 5, a_interface.ElementGUID);
+
+                        m_BaseCommands.WriteToLog("ClassifierID for component " + interfaceComponent.Name + " is " + interfaceComponent.ClassifierID);
+
+                        ruleCheckAndHandle_isInterfaceComponentAnInstance(interfaceComponent);
+
+
+
+                        exportTagInfo(interfaceComponent, "GMVCU_Supplier", 6, m_WriteExcelFile);
+                        exportTagInfo(interfaceComponent, "GMVCU_Team", 7, m_WriteExcelFile);
+
+
                         m_FileLineNumer++;
-                      
 
-
-
-
-
-                        int methodcount = elem.Methods.Count;
+                        int methodcount = a_interface.Methods.Count;
 
                         int parametercount;
                         EA.Method method;
                         EA.Collection collection;
-                        EA.Parameter parameter;
+
                         // get the methods
                         for (short i = 0; i < methodcount; i++)
                         {
-                            method = (EA.Method)elem.Methods.GetAt(i);
+                            method = (EA.Method)a_interface.Methods.GetAt(i);
                             System.Diagnostics.Debug.WriteLine(method.Name + " ");
                             collection = method.Parameters;
                             parametercount = collection.Count;
-                            m_WriteExcelFile.WriteToFile(m_FileLineNumer, 3, "method " + (i + 1));
-                            m_WriteExcelFile.WriteToFile(m_FileLineNumer, 2, method.Name);
-                            m_WriteExcelFile.WriteToFile(m_FileLineNumer, 4, (method.MethodGUID + classNome.ElementGUID));
+                            wtf.WriteToFile(m_FileLineNumer, 3, "method " + (i + 1));
+                            wtf.WriteToFile(m_FileLineNumer, 2, method.Name);
+                            wtf.WriteToFile(m_FileLineNumer, 4, (method.MethodGUID + interfaceComponent.ElementGUID));
                             //m_WriteExcelFile.WriteToFile(m_FileLineNumer, 5, classNome.ElementGUID);
                             m_FileLineNumer++;
                             // get the method parameters 
@@ -302,8 +339,32 @@ namespace RB_EA_LPSGen
                     }
                 }
             }
+        }
 
-     }
+        public bool exportTagInfo(EA.Element interfaceComponent, String tagname, int tagPosition,  WriteToFile wtf)
+        {
+            
+            foreach (EA.TaggedValue theTags in interfaceComponent.TaggedValues)
+            {
+                if (theTags.Name.Equals(tagname))
+                {
+                    wtf.WriteToFile(m_FileLineNumer, tagPosition, theTags.Value);
+                    m_BaseCommands.WriteToLog("INTERFACEClient"+tagname+ " = " + theTags.Value);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private void ruleCheckAndHandle_isInterfaceComponentAnInstance(EA.Element interfaceComponent)
+        {
+                                if (interfaceComponent.ClassifierID != 0)
+                                {
+                                    m_WriteExcelFile.WriteToFile(m_FileLineNumer, 8, "No Component but an Instance please check ");
+                                }
+        }
+
+     
 
         
         /* This is the overriden virtual from EATreeWalker. It is called on each element found during walk.
@@ -311,33 +372,29 @@ namespace RB_EA_LPSGen
          */
         public override void doWithElem(EA.Element elem)
         {
-            bool fTaggedValueFound = false;
-            bool fDiagramListFound = false;
 
 
                 m_BaseCommands.WriteToLog("doWithElem: Level: " + m_level + ", Name:" + elem.Name + ", Type: " + elem.Type + "\n");
 
 
 
-            if ((elem.Type == "Component") || (elem.Type == "Artifact") || (elem.Type == "ExecutionEnvironment") || (elem.Type == "Interface"))
-                //*|| (elem.Type == "Interface") || (elem.Type == "Class")) )//&& (DisplayInLPS(ActualElement)) /*&& (GetLPSLevelFromNotes(ActualElement) <= m_LPSLevel)*/ && (!IsDocumented(elem)))
+            if (isElementSupported(elem))
             {
 
 
 
+
                     // check if have element the tag GMMY16_LPS_ID
-                if (m_LPSItem_2.m_CreateLPS_By_TaggedValue == true)
+                // to be removed see RB_EA_LPS_GEN Plans_CU1 
+                //if (m_LPSItem_2.m_CreateLPS_By_TaggedValue == true) 
                 {
-                    foreach (EA.TaggedValue theTags in elem.TaggedValues)
-                    {
-                        if (String.Equals(theTags.Name, m_LPSItem_2.m_CreateByTaggedValue_Tag))
-                        {
-                            fTaggedValueFound = true;
-                            break;
-                        }
-                    }
+                    //fTaggedValueFound = ;
                 }
+
                 //check if element in diagram list
+                // to be removed see RB_EA_LPS_GEN Plans_CU2 
+                
+                /*
                 else 
                 {
                     foreach (String ElementID in m_LPS_DiagramElementList)
@@ -349,10 +406,12 @@ namespace RB_EA_LPSGen
                             break;
                         }
                     }
-                }
+                }*/
                 
                 // if elememt have tagged value or is in diagram list
-                if ((fTaggedValueFound == true) || (fDiagramListFound == true))
+                //// to be removed see RB_EA_LPS_GEN Plans_CU1 & RB_EA_LPS_GEN Plans_CU2
+                //if ((fTaggedValueFound == true) || (fDiagramListFound == true))
+                if (isLPS_ID_Set(elem))
                 {
                     m_LPS_FoundComponent.Add(elem.Name.ToLower());
                     // add numeration and currend used path/package
@@ -398,8 +457,9 @@ namespace RB_EA_LPSGen
                     m_FileLineNumer++;
                     //print Interface Infos
                     if (elem.Type == "Interface")
-                        printInterfaceInformation(elem);
-                           
+                    {
+                        exportInterfaceInformation( elem, m_WriteExcelFile);
+                    }     
                     
                     
                     
@@ -409,6 +469,95 @@ namespace RB_EA_LPSGen
             }
 
             m_ProgressForm.vUpdateProgress("Exporting: ", true);
+        }
+
+        public bool isLPS_ID_Set(EA.Element elem )
+        {
+            
+            foreach (EA.TaggedValue theTags in elem.TaggedValues)
+            {
+                if (String.Equals(theTags.Name, m_LPSItem_2.m_Main_LPS_Content))
+                {
+                    return true;
+                    
+                }
+            }
+            return false;
+        }
+
+        /**
+         * Deprecated 
+         *
+         **/
+        public bool isLPS_ID_Filter_isActivatedAndMatches(EA.Element elem)
+        {
+            if (!m_LPSItem_2.m_Filter_LPS_CheckBox) // if the filter is deactivated "!" everything should pass through thats why we return true here 
+            {
+                return true;
+            }
+
+
+            foreach (EA.TaggedValue theTags in elem.TaggedValues)
+            {
+                if (String.Equals(theTags.Name, m_LPSItem_2.m_Filter_LPS_Content))
+                {
+                    return true;
+
+                }
+            }
+            return false;
+        }
+        public bool isfLPS_ID_Filter_ActivatedAndMatchesAndNoTwoDifferentLPS_IDS_AreIn(EA.Element elem)
+        {
+            
+            if (!m_LPSItem_2.m_Filter_LPS_CheckBox) // if the filter is deactivated "!" everything should pass through thats why we return true here 
+            {
+                return true;
+            }
+
+            bool LPS_FilterContentSame = false;
+            bool LPS_ContentSame = false;
+            
+            foreach (EA.TaggedValue theTags in elem.TaggedValues)
+            {
+                m_BaseCommands.WriteToLog("");
+                if (String.Equals(theTags.Name, m_LPSItem_2.m_Filter_LPS_Content))
+                {
+                    
+                    LPS_FilterContentSame = true;
+
+                }
+                if (String.Equals(theTags.Name, m_LPSItem_2.m_Main_LPS_Content))
+                {
+                    LPS_ContentSame = true;
+                
+                }
+
+            }
+            /*
+             * This one filters All Components out that don't have the MainPS ID set in the case Main and Filter are the same 
+             *  This one is for the Project Interface Export 
+             * */
+
+              
+             if (m_LPSItem_2.m_Filter_LPS_Content.Equals(m_LPSItem_2.m_Main_LPS_Content) && LPS_ContentSame == true && LPS_FilterContentSame == true)
+            {
+                return true;
+            }
+            // This one filters All Components out that have the not 
+            if (LPS_ContentSame == false && LPS_FilterContentSame == true)
+            {
+                return true;
+            }
+            else 
+            {
+                return false;
+            }
+        }
+
+        public bool isElementSupported(EA.Element elem)
+        {
+            return (elem.Type == "Component") || (elem.Type == "Artifact") || (elem.Type == "ExecutionEnvironment") || (elem.Type == "Interface");
         }
 
 
@@ -911,6 +1060,11 @@ namespace RB_EA_LPSGen
                 pgk = (EA.Package)m_UsedPkgPath.GetByIndex(Index);
             }
             return pgk;
+        }
+
+        public void setLPSItem(LPSItem_2 LPSItem_2)
+        {
+            m_LPSItem_2 = LPSItem_2;
         }
     }
 }

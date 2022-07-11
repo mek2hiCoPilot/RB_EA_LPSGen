@@ -49,7 +49,6 @@ namespace RB_EA_LPSGen
             doWritePkgInfo(pkg);
 
 
-
             
             // process elements in this package
             ProcessAllElem(pkg);
@@ -91,6 +90,8 @@ namespace RB_EA_LPSGen
             {
                 m_BaseCommands.WriteToLog("ProcessAllElem: loop:" + theElem.Name + "\n");
                 // process the elemnt
+               
+                
                 doWithElem(theElem);
 
                 if(fDeleteElement == true)

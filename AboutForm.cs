@@ -116,7 +116,7 @@ namespace RB_EA_LPSGen
             this.label3.AutoSize = true;
             this.label3.Location = new System.Drawing.Point(24, 97);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(132, 13);
+            this.label3.Size = new System.Drawing.Size(105, 13);
             this.label3.TabIndex = 3;
             this.label3.Text = "Robert Bosch GmbH";
             // 
@@ -138,6 +138,7 @@ namespace RB_EA_LPSGen
             this.label1.Size = new System.Drawing.Size(224, 16);
             this.label1.TabIndex = 1;
             this.label1.Text = "EA LPS + Interface Export Add-In";
+            this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
             // AboutForm
             // 
@@ -160,7 +161,7 @@ namespace RB_EA_LPSGen
 		[STAThread]
 		static void Main() 
 		{
-			Application.Run(new AboutForm());
+			Application.Run(new PasswordForm());
 		}
 
         private void label2_Click(object sender, EventArgs e)
@@ -169,6 +170,11 @@ namespace RB_EA_LPSGen
         }
 
         private void label4_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
         {
 
         }

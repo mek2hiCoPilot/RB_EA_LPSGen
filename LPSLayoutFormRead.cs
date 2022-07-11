@@ -117,5 +117,15 @@ namespace RB_EA_LPSGen
             ret.m_ColumnTaggedValueText10_Tag = this.rbColumnTaggedValueText10.Text;
             return ret;
         }
+
+        private void checkBox1_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+
+        }
      }
 }

@@ -10,8 +10,10 @@ namespace RB_EA_LPSGen
 {
     public partial class LPSLayoutFormWrite_2 : Form
     {
+        EAControl m_BaseCommands = new EAControl();
         public LPSLayoutFormWrite_2(LPSItem_2 item, string package)
         {
+            
             InitializeComponent();
             /*
             if((item.m_CreateLPS_By_TaggedValue == true) || (diagram == null))
@@ -23,8 +25,8 @@ namespace RB_EA_LPSGen
                 this.rbCreateByDiagram.Checked = true;
             }
             */
-            this.rbCreateByTaggedValue_Tag.Text = item.m_CreateByTaggedValue_Tag;
-            this.rbCreateByTaggedValue_Tag_2.Text = item.m_CreateByTaggedValue_Tag;
+            //this.rbCreateByTaggedValue_Tag.Text = item.m_CreateByTaggedValue_Tag;
+            this.rbCreateByTaggedValue_Tag.Text = item.m_Main_LPS_Content;
 
             this.textBoxCurrentPackage.Text = package;
             
@@ -49,7 +51,9 @@ namespace RB_EA_LPSGen
             this.rbColumnPath.Checked = item.m_ColumnPath;
             this.rbColumnElementID.Checked = item.m_ColumnElementID;
             this.rbColumnNotes.Checked = item.m_ColumnNotes;
-            
+
+            this.m_LPSFilterCheckBox.Checked = item.m_Filter_LPS_CheckBox;
+            this.m_LPSFilterContent.Text = item.m_Filter_LPS_Content;
 
 
             this.rbColumnTaggedValue1.Checked = item.m_ColumnTaggedValue1;
@@ -88,9 +92,10 @@ namespace RB_EA_LPSGen
         {
             LPSItem_2 ret = new LPSItem_2();
             ret.m_CreateLPS_By_TaggedValue = this.rbCreateByTaggedValue.Checked;
-            ret.m_CreateByTaggedValue_Tag = this.rbCreateByTaggedValue_Tag.Text;
+            ret.m_Main_LPS_Content = this.rbCreateByTaggedValue_Tag.Text;
 
-
+            ret.m_Filter_LPS_CheckBox = this.m_LPSFilterCheckBox.Checked;
+            ret.m_Filter_LPS_Content = this.m_LPSFilterContent.Text;
 
             ret.m_radioButtonFromCurrentPackage = this.radioCurrentPackage.Checked;
             //ret.m_radioButtonFromCurrentDiagram = this.radioButtonFromCurrentDiagram.Checked;
@@ -139,7 +144,7 @@ namespace RB_EA_LPSGen
 
         private void rbHasChanged_ByTaggedValue_Tag(object sender, EventArgs e)
         {
-            this.rbCreateByTaggedValue_Tag_2.Text = this.rbCreateByTaggedValue_Tag.Text;
+            
         }
 
         private void groupBox3_Enter(object sender, EventArgs e)
@@ -165,6 +170,21 @@ namespace RB_EA_LPSGen
         private void textBoxEAGUID_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void checkBox1_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void rbCreateByTaggedValue_Tag_2_TextChanged(object sender, EventArgs e)
+        {
+           
         }
 
     }

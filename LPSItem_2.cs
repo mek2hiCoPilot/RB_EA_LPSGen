@@ -9,7 +9,9 @@ using System.Text;
     {
 
         public bool m_CreateLPS_By_TaggedValue = true;
-        public string m_CreateByTaggedValue_Tag = "GMVCU_LPS_ID";
+        public string m_Main_LPS_Content = "GMVCU_LPS_ID";
+        public string m_Filter_LPS_Content = "GMVCU_LPS_ID";
+        public bool m_Filter_LPS_CheckBox = true;
 
         public bool m_ColumnNumbering = false;
         public bool m_ColumnName = true;
@@ -93,7 +95,9 @@ using System.Text;
         public void Copy(LPSItem_2 c)
         {
             m_CreateLPS_By_TaggedValue = c.m_CreateLPS_By_TaggedValue;
-            m_CreateByTaggedValue_Tag = c.m_CreateByTaggedValue_Tag;
+            m_Main_LPS_Content = c.m_Main_LPS_Content;
+            m_Filter_LPS_Content = c.m_Filter_LPS_Content;
+            m_Filter_LPS_CheckBox = c.m_Filter_LPS_CheckBox;
 
             m_ColumnNumbering = c.m_ColumnNumbering;
             m_ColumnName = c.m_ColumnName;
@@ -188,7 +192,7 @@ using System.Text;
         public void AddValue_TaggedValue( EA.TaggedValue theTag)
         {
 
-            if ((String.Equals(theTag.Name, m_CreateByTaggedValue_Tag)) && (m_ColumnTaggedLPS_ID == true) && (m_CreateByTaggedValue_Tag.Length > 0))
+            if ((String.Equals(theTag.Name, m_Main_LPS_Content)) && (m_ColumnTaggedLPS_ID == true) && (m_Main_LPS_Content.Length > 0))
             {
                 m_Value_LPS_ID = theTag.Value.TrimEnd('\r', '\n');
             }

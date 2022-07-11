@@ -10,8 +10,70 @@ using System.Collections.Generic;
 
 //namespace WriteExcelFile
 //{
-    public class WriteExcelFile : Form
+
+
+    public interface WriteToFile
     {
+        void WriteToFile(int iRow, int iColum, String Text);
+    }
+
+    public class WriteToFileData
+    {
+        int m_row;
+        int m_Colum;
+        String m_string;
+        public WriteToFileData (int iRow, int iColum, String Text)
+        {
+            m_row = iRow;
+            m_Colum = iColum;
+            m_string = Text;
+        }
+    }
+
+public class Mock_WriteToFileClass : WriteToFile
+{
+    ArrayList m_ar = new ArrayList();
+
+
+    WriteToFileData wtfd;
+
+    public void WriteToFile(int iRow, int iColum, String iText)
+    {
+        wtfd = new WriteToFileData(iRow, iColum,iText);
+        m_ar.Add(wtfd);
+
+    }
+    /*
+    public bool compareToExpected(int eRow, int eColum, String eText)
+    {
+        if (m_row == eRow && m_Colum == eColum && m_string.Equals(eText))
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+
+    } */
+
+
+    internal string toString()
+    {
+
+        var sb = new System.Text.StringBuilder();
+        for (short i=0; i< m_ar.Count; i++ )
+        {
+            sb.Append(m_ar[i]);
+
+
+
+        }
+        return sb.ToString();
+    }
+}
+public class WriteExcelFile : Form, WriteToFile
+{
         String FileName;
 
         Excel.Application xlApp;
@@ -264,7 +326,7 @@ using System.Collections.Generic;
             {
                 if (fWriteHeadline == true)
                 {
-                    xlWorkSheet.Cells[iRow, iColumn] = LPS.m_CreateByTaggedValue_Tag;
+                    xlWorkSheet.Cells[iRow, iColumn] = LPS.m_Main_LPS_Content;
                 }
                 else
                 {
