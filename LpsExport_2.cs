@@ -238,17 +238,14 @@ namespace RB_EA_LPSGen
                 return; 
             }
 
-            if (a_interface.Name.Equals("gnss_public_interface"))
-            {
-                m_BaseCommands.WriteToLog("");
-            }
+
 
             System.Diagnostics.Debug.WriteLine(a_interface.Name + "," + a_interface.ElementGUID);
             m_BaseCommands.WriteToLog("Exporting Interface:" + a_interface.Name);
             
             EA.Collection connectorcollection = a_interface.Connectors;
             EA.Connector connector;
-            EA.Element interfaceComponentTemp;
+            
 
             EA.Element interfaceComponent;
             for (short c = 0; c < connectorcollection.Count; c++)
@@ -261,15 +258,7 @@ namespace RB_EA_LPSGen
                  * Means it depeneds on if the connection is done from Component to Interface or from interface to Component
                  * The better way is to get the client and the server and then to check which one is the interface and which one is the component and only the component should be used further
                 */
-                interfaceComponentTemp = m_curRepo.GetElementByID(connector.ClientID);
-                if (interfaceComponentTemp.Type.Equals("Component"))
-                {
-                    interfaceComponent = interfaceComponentTemp;
-                }
-                else
-                {
-                    interfaceComponent = m_curRepo.GetElementByID(connector.SupplierID); 
-                }
+                interfaceComponent=getTheComponentFromTheInterfaceConnector(connector);
                 
                 System.Diagnostics.Debug.WriteLine(connector.MetaType);
                 
@@ -340,6 +329,26 @@ namespace RB_EA_LPSGen
                 }
             }
         }
+         /**
+         * The next part is not sufficient depending on from which Element to which Element the connection is done the roles are changing
+         * Means it depeneds on if the connection is done from Component to Interface or from interface to Component
+         * The better way is to get the client and the server and then to check which one is the interface and which one is the component and only the component should be used further
+         */
+        public EA.Element getTheComponentFromTheInterfaceConnector(EA.Connector connector)
+        {
+            EA.Element interfaceComponentTemp;
+            EA.Element interfaceComponent;
+            interfaceComponentTemp = m_curRepo.GetElementByID(connector.ClientID);
+            if (interfaceComponentTemp.Type.Equals("Component"))
+            {
+                interfaceComponent = interfaceComponentTemp;
+            }
+            else
+            {
+                interfaceComponent = m_curRepo.GetElementByID(connector.SupplierID);
+            }
+            return interfaceComponent;
+        }
 
         public bool exportTagInfo(EA.Element interfaceComponent, String tagname, int tagPosition,  WriteToFile wtf)
         {
@@ -376,41 +385,20 @@ namespace RB_EA_LPSGen
 
                 m_BaseCommands.WriteToLog("doWithElem: Level: " + m_level + ", Name:" + elem.Name + ", Type: " + elem.Type + "\n");
 
+                
 
+                
+            
+                if (filterOutSupplierInterfacesThatHaveNoConnectionToProjectComponent(elem))
+                {
+                    return;
+                }
+            
 
             if (isElementSupported(elem))
             {
 
-
-
-
-                    // check if have element the tag GMMY16_LPS_ID
-                // to be removed see RB_EA_LPS_GEN Plans_CU1 
-                //if (m_LPSItem_2.m_CreateLPS_By_TaggedValue == true) 
-                {
-                    //fTaggedValueFound = ;
-                }
-
-                //check if element in diagram list
-                // to be removed see RB_EA_LPS_GEN Plans_CU2 
-                
-                /*
-                else 
-                {
-                    foreach (String ElementID in m_LPS_DiagramElementList)
-                    {
-                        if (String.Equals(ElementID, elem.ElementID.ToString()))
-                        {
-                            fDiagramListFound = true;
-                            m_LPS_DiagramElementList.Remove(ElementID);
-                            break;
-                        }
-                    }
-                }*/
-                
-                // if elememt have tagged value or is in diagram list
-                //// to be removed see RB_EA_LPS_GEN Plans_CU1 & RB_EA_LPS_GEN Plans_CU2
-                //if ((fTaggedValueFound == true) || (fDiagramListFound == true))
+ 
                 if (isLPS_ID_Set(elem))
                 {
                     m_LPS_FoundComponent.Add(elem.Name.ToLower());
@@ -470,6 +458,79 @@ namespace RB_EA_LPSGen
 
             m_ProgressForm.vUpdateProgress("Exporting: ", true);
         }
+        /**
+        * In case of ESO Interface export it can happen, that an interface exists but has no connections to an GMVCU Component
+        * So if the Radio Button "ProjectInterfaceExportOnSupplierInterfaceFolder" is not selected we just return false   
+        * If it is we go though the list of connectors and check the components on both ends if we find out 
+        *   - that the interface has no connectors -> return true 
+        *   - that there is only one connector that points to a Supplier component -> return true 
+        *   - that there are several connectors but none of them points to a Project Component -> return false   
+        *   - that no connector has a connection to a project Component -> retrun true 
+         * We have to find at least one component that have the Filter LPS set but not the Main LPS set 
+         * 
+         * So the Main LPS_ID  is the Supplier LP ID  (for example "BASESW_LPS_ID") and it is an "Project export on a Supplier Interface folder"
+        * That means if we find a component that has the Main LPS_ID set that means this is an Supplier component and needed to be sorted out 
+        * 
+        * */
+
+        private bool filterOutSupplierInterfacesThatHaveNoConnectionToProjectComponent(EA.Element elem)
+        {
+            /**
+             *  safe Guard
+             * 
+             */
+            if (!elem.Type.Equals("Interface"))
+            {
+                m_BaseCommands.WriteToLog("Error the Element: " + elem.Name + " is not an interface"); 
+               return false; // means we don't filter it out it stays in the loop 
+            }   
+            else if (!m_LPSItem_2.m_ProjectInterfaceExportOnSupplierInterfaceFolder)
+            {
+                return false;
+            }
+            else
+            {
+                EA.Collection connectorcollection = elem.Connectors;
+                if (connectorcollection.Count==0)
+                {
+                    return true; // means we do filter it out 
+                }
+                EA.Connector connector;
+                EA.Element interfaceComponent;
+                for (short c = 0; c < connectorcollection.Count; c++)
+                {
+                    connector = (EA.Connector)connectorcollection.GetAt(c);
+                    interfaceComponent=getTheComponentFromTheInterfaceConnector(connector);
+                    /**
+                     * Now we run through all tags and check if the Filter LPS ID is set on the component and not both IDS are set (that can happen only in ESO components)
+                     * No this can also happen if  we  do the interface export where we filter out all non LPS Components 
+                     * So we need teh information if this is an ESO export which is available 
+                     */
+                    bool filter_LPS_ID_Found = false;
+                    bool main_LPS_ID_Found = false; 
+                    
+                    foreach (EA.TaggedValue theTags in interfaceComponent.TaggedValues)
+                    {
+                        if (theTags.Name.Equals(m_LPSItem_2.m_Main_LPS_Content))
+                        {
+                            main_LPS_ID_Found=true;
+                        }
+                        if (theTags.Name.Equals(m_LPSItem_2.m_Filter_LPS_Content))
+                        {
+                            filter_LPS_ID_Found=true;
+                        }
+                    }
+                
+                    if (main_LPS_ID_Found == false && filter_LPS_ID_Found == true)
+                    {
+                        return false;// means we don't filter it out it stays in the loop 
+                    }
+                }
+                // all conectros checked no porject component found 
+                return true; // means we filter it out 
+           }
+        }
+
 
         public bool isLPS_ID_Set(EA.Element elem )
         {
@@ -515,8 +576,9 @@ namespace RB_EA_LPSGen
                 return true;
             }
 
-            bool LPS_FilterContentSame = false;
-            bool LPS_ContentSame = false;
+            bool LPS_FilterContentSame = false; // the LPS ID is the same as the one in te Filter LPS Field Form 
+            bool LPS_ContentSame = false; // the LPS ID is the same as the one in te general LPS Field Form 
+
             
             foreach (EA.TaggedValue theTags in elem.TaggedValues)
             {
@@ -529,6 +591,7 @@ namespace RB_EA_LPSGen
                 }
                 if (String.Equals(theTags.Name, m_LPSItem_2.m_Main_LPS_Content))
                 {
+                    
                     LPS_ContentSame = true;
                 
                 }
@@ -539,6 +602,8 @@ namespace RB_EA_LPSGen
              *  This one is for the Project Interface Export 
              * */
 
+             
+            
               
              if (m_LPSItem_2.m_Filter_LPS_Content.Equals(m_LPSItem_2.m_Main_LPS_Content) && LPS_ContentSame == true && LPS_FilterContentSame == true)
             {

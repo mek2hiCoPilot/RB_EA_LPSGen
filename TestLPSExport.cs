@@ -20,10 +20,33 @@ namespace RB_EA_LPSGen
         private EA.Repository m_Repository;
         LpsExport_2 m_lpsExport_2;
 
+        
         private EAControl m_EAControl = new EAControl();
+
+        static void Main(string[] args)
+        {
+            TestLPSExport test = new TestLPSExport();          
+        }
+
+        public TestLPSExport()
+        {
+            EA.Repository r = new EA.Repository();
+        }
+        
+        
         public TestLPSExport(EA.Repository Repository)
         {
             // TODO: Complete member initialization
+
+            EA.Repository r = new EA.Repository();
+            m_EAControl.SetRepository(r);
+            r.AddPerspective("Mine", 0);
+            r.ActivatePerspective("Mine", 0);
+
+
+
+
+            /*
             this.m_Repository = Repository;
             m_EAControl.SetRepository(Repository);
             m_lpsExport_2 = new LpsExport_2(Repository);
@@ -31,6 +54,7 @@ namespace RB_EA_LPSGen
             string dt = dateTime.ToString("yyyy.MM.dd.H.mm_");
             string ExcelFileName = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory) + "\\" + dt + "LPSExportToolTestReport" + ".xls";
             m_WriteTestReportExcelFile.OpenFile(ExcelFileName);
+             */ 
         }
         
         internal void startTestFlow()
@@ -161,6 +185,14 @@ namespace RB_EA_LPSGen
             m_EAControl.AddTaggedValue(eso_interface2, "BASESW_LPS_ID", "");
             m_EAControl.AddTaggedValue(eso_interface2, "GMVCU_LPS_ID", ""); // This is a use case becasue ESO uses the project LPS ID to check which components are used in which project
 
+            EA.Element eso_interface3 = m_EAControl.AddModelElement(p, "ESOIInterface_AC", "Interface");
+            m_EAControl.AddMethod(eso_interface3, "function A");
+            m_EAControl.AddMethod(eso_interface3, "function B");
+            m_EAControl.AddMethod(eso_interface3, "function C");
+            m_EAControl.AddTaggedValue(eso_interface3, "BASESW_LPS_ID", "");
+            m_EAControl.AddTaggedValue(eso_interface3, "GMVCU_LPS_ID", ""); // This is a use case becasue ESO uses the project LPS ID to check which components are used in which project
+
+
 
             p = m_EAControl.CreatePackage(rootpackage, "ESO_LogicalProjectStructure");
             p = m_EAControl.CreatePackage(p, "ESO_Domain_A");
@@ -169,9 +201,9 @@ namespace RB_EA_LPSGen
             m_EAControl.AddTaggedValue(eso, "BASESW_LPS_ID", "");
 
 
-            m_EAControl.AddConnector(eso_interface, eso, "Realization", ""); // Element Inversion also needs to be tested and implemented correctly
-            m_EAControl.AddConnector(eso, eso_interface2, "Realization", ""); // Element Inversion also needs to be tested and implemented correctly           
-
+            m_EAControl.AddConnector(eso_interface, eso, "Realization", ""); // Element Connection Inversion also needs to be tested and implemented correctly
+            m_EAControl.AddConnector(eso, eso_interface2, "Realization", ""); // Element Inversion is tested here and implemented correctly           
+            m_EAControl.AddConnector(eso, eso_interface3, "Realization", ""); // now we want to check that interfaces only connected ESO Components get filtered out 
 
             p = m_EAControl.CreatePackage(rootpackage, "LogicalProjectStructure");
             p = m_EAControl.CreatePackage(p, "Domain_A");
@@ -182,7 +214,7 @@ namespace RB_EA_LPSGen
             m_EAControl.AddTaggedValue(gm, "GMVCU_Supplier", "Project");
             m_EAControl.AddTaggedValue(gm, "GMVCU_Team", "Audio");
             m_EAControl.AddConnector(eso_interface, gm, "Usage", ""); // Element Inversion also needs to be tested and implemented correctly
-            m_EAControl.AddConnector(gm, eso_interface2, "Usage", ""); // Element Inversion also needs to be tested and implemented correctly
+            m_EAControl.AddConnector(gm, eso_interface2, "Usage", ""); // Element Inversion is tested here and implemented correctly 
             return eso_interface;
         }
 

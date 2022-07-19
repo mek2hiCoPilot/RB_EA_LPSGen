@@ -45,6 +45,7 @@ namespace RB_EA_LPSGen
             }
 
             */
+            this.m_ProjectInterfaceExportOnSupplierInterfaceFolderRadioButton.Checked = item.m_ProjectInterfaceExportOnSupplierInterfaceFolder;
             this.rbColumnNumbering.Checked = item.m_ColumnNumbering;
             this.rbColumnName.Checked = item.m_ColumnName;
             this.rbColumnLPS_ID.Checked = item.m_ColumnTaggedLPS_ID;
@@ -91,6 +92,7 @@ namespace RB_EA_LPSGen
         public LPSItem_2 Get_LPSLayoutData()
         {
             LPSItem_2 ret = new LPSItem_2();
+            ret.m_ProjectInterfaceExportOnSupplierInterfaceFolder = this.m_ProjectInterfaceExportOnSupplierInterfaceFolderRadioButton.Checked;
             ret.m_CreateLPS_By_TaggedValue = this.rbCreateByTaggedValue.Checked;
             ret.m_Main_LPS_Content = this.rbCreateByTaggedValue_Tag.Text;
 
@@ -185,6 +187,11 @@ namespace RB_EA_LPSGen
         private void rbCreateByTaggedValue_Tag_2_TextChanged(object sender, EventArgs e)
         {
            
+        }
+
+        private void groupBox2_Enter(object sender, EventArgs e)
+        {
+
         }
 
     }

@@ -12,7 +12,7 @@ using System.Text;
         public string m_Main_LPS_Content = "GMVCU_LPS_ID";
         public string m_Filter_LPS_Content = "GMVCU_LPS_ID";
         public bool m_Filter_LPS_CheckBox = true;
-
+        public bool m_ProjectInterfaceExportOnSupplierInterfaceFolder = false;
         public bool m_ColumnNumbering = false;
         public bool m_ColumnName = true;
         public bool m_ColumnTaggedLPS_ID = true;
@@ -98,7 +98,7 @@ using System.Text;
             m_Main_LPS_Content = c.m_Main_LPS_Content;
             m_Filter_LPS_Content = c.m_Filter_LPS_Content;
             m_Filter_LPS_CheckBox = c.m_Filter_LPS_CheckBox;
-
+            m_ProjectInterfaceExportOnSupplierInterfaceFolder = c.m_ProjectInterfaceExportOnSupplierInterfaceFolder;
             m_ColumnNumbering = c.m_ColumnNumbering;
             m_ColumnName = c.m_ColumnName;
             m_ColumnTaggedLPS_ID = c.m_ColumnTaggedLPS_ID;
