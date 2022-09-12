@@ -229,13 +229,16 @@ namespace RB_EA_LPSGen
             expectedOutput.WriteToFile(2, 3, "method 1");
             expectedOutput.WriteToFile(2, 2, "function A");
             expectedOutput.WriteToFile(2, 4, m1_1.MethodGUID + gm.ElementGUID);
+            expectedOutput.WriteToFile(2, 8, "Usage");
             expectedOutput.WriteToFile(3, 3, "method 2");
             expectedOutput.WriteToFile(3, 2, "function B");
             expectedOutput.WriteToFile(3, 4, m1_2.MethodGUID + gm.ElementGUID);
+            expectedOutput.WriteToFile(3, 8, "Usage");
             expectedOutput.WriteToFile(4, 3, "method 3");
             expectedOutput.WriteToFile(4, 2, "function C");
             expectedOutput.WriteToFile(4, 4, m1_3.MethodGUID + gm.ElementGUID);
-            
+            expectedOutput.WriteToFile(4, 8, "Usage");
+
             m_EAControl.WriteToLog(expectedOutput.ToString());
             String s = @"C:\F\RB_EA_LPSGen\1.txt";
             File.WriteAllText(s, expectedOutput.ToString());
@@ -250,13 +253,16 @@ namespace RB_EA_LPSGen
             expectedOutput2.WriteToFile(6, 3, "method 1");
             expectedOutput2.WriteToFile(6, 2, "function A");
             expectedOutput2.WriteToFile(6, 4, m2_1.MethodGUID + gm.ElementGUID);
+            expectedOutput2.WriteToFile(6, 8, "Usage");
             expectedOutput2.WriteToFile(7, 3, "method 2");
             expectedOutput2.WriteToFile(7, 2, "function B");
             expectedOutput2.WriteToFile(7, 4, m2_2.MethodGUID + gm.ElementGUID);
+            expectedOutput2.WriteToFile(7, 8, "Usage");
             expectedOutput2.WriteToFile(8, 3, "method 3");
             expectedOutput2.WriteToFile(8, 2, "function C");
             expectedOutput2.WriteToFile(8, 4, m2_3.MethodGUID + gm.ElementGUID);
-            s = @"C:\F\RB_EA_LPSGen\2.txt";
+            expectedOutput2.WriteToFile(8, 8, "Usage");
+           s = @"C:\F\RB_EA_LPSGen\2.txt";
             File.WriteAllText(s, expectedOutput2.ToString());
             
            

@@ -177,6 +177,7 @@ namespace RB_EA_LPSGen
             writeToFile.WriteToFile(m_FileLineNumer, 5, "Interface GUID");
             writeToFile.WriteToFile(m_FileLineNumer, 6, "GMVCU_Supplier");
             writeToFile.WriteToFile(m_FileLineNumer, 7, "GMVCU_Team");
+            writeToFile.WriteToFile(m_FileLineNumer, 8, "Connection Type");
         }
 
         private void testDiagramInfo()
@@ -311,6 +312,7 @@ namespace RB_EA_LPSGen
                             wtf.WriteToFile(m_FileLineNumer, 3, "method " + (i + 1));
                             wtf.WriteToFile(m_FileLineNumer, 2, method.Name);
                             wtf.WriteToFile(m_FileLineNumer, 4, (method.MethodGUID + interfaceComponent.ElementGUID));
+                            wtf.WriteToFile(m_FileLineNumer, 8, connector.MetaType);
                             //m_WriteExcelFile.WriteToFile(m_FileLineNumer, 5, classNome.ElementGUID);
                             m_FileLineNumer++;
                             // get the method parameters 
