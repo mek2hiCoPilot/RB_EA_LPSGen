@@ -6,6 +6,11 @@ using Excel = Microsoft.Office.Interop.Excel;
 using System.IO;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.Serialization;
+using System.Runtime.Serialization.Formatters.Binary;
+using System.Text;
+using System.Threading.Tasks;
 
 
 //namespace WriteExcelFile
@@ -15,6 +20,7 @@ using System.Collections.Generic;
     public interface WriteToFile
     {
         void WriteToFile(int iRow, int iColum, String Text);
+        //void WriteToFile(int iRow, int iColum, String Text, String color);
     }
 
     public class WriteToFileData
@@ -28,7 +34,17 @@ using System.Collections.Generic;
             m_Colum = iColum;
             m_string = Text;
         }
+        public override String ToString()
+        {
+            var sb = new System.Text.StringBuilder();
+            sb.Append(m_row.ToString() + ","+m_Colum.ToString()+","+m_string);
+            return sb.ToString(); 
+        }
+
     }
+
+
+
 
 public class Mock_WriteToFileClass : WriteToFile
 {
@@ -37,6 +53,8 @@ public class Mock_WriteToFileClass : WriteToFile
 
     WriteToFileData wtfd;
 
+
+    
     public void WriteToFile(int iRow, int iColum, String iText)
     {
         wtfd = new WriteToFileData(iRow, iColum,iText);
@@ -58,13 +76,13 @@ public class Mock_WriteToFileClass : WriteToFile
     } */
 
 
-    internal string toString()
+    public override string ToString()
     {
 
         var sb = new System.Text.StringBuilder();
         for (short i=0; i< m_ar.Count; i++ )
         {
-            sb.Append(m_ar[i]);
+            sb.AppendLine(m_ar[i].ToString());
 
 
 

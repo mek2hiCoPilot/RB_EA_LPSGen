@@ -162,7 +162,7 @@ public class EAControl
 		EA.Method m = (EA.Method) parent.Methods.AddNew(name, "int"); // 2nd parameter == return type
 		m.Update();
 		parent.Refresh();
-		
+        parent.Update();
 		return m;
 	}
 	

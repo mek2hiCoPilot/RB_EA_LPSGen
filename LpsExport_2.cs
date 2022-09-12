@@ -289,14 +289,14 @@ namespace RB_EA_LPSGen
 
 
 
-                        exportTagInfo(interfaceComponent, "GMVCU_Supplier", 6, m_WriteExcelFile);
-                        exportTagInfo(interfaceComponent, "GMVCU_Team", 7, m_WriteExcelFile);
+                        exportTagInfo(interfaceComponent, "GMVCU_Supplier", 6, wtf);
+                        exportTagInfo(interfaceComponent, "GMVCU_Team", 7, wtf);
 
 
                         m_FileLineNumer++;
 
                         int methodcount = a_interface.Methods.Count;
-
+                        
                         int parametercount;
                         EA.Method method;
                         EA.Collection collection;

@@ -40,7 +40,7 @@ namespace RB_EA_LPSGen
                     return "-&RB_EA_LPSGen";
                 case "-&RB_EA_LPSGen":
                     //string[] ar = { "&Export LPS", "&Import LPS", "&Report Diagram Info",/*"&Compare Data", "&Create new Elements",*/ "-", "Check database", "Check product declarations", "Check source code", "Found last changes", "Tag maintenance", "Color Diagram", "-", "About..." };
-                    string[] ar = { /*"&Export LPS",*/ "&Export LPS V2.3", "About...", "Test LPS Export 2.3"}; // mek2hi: improved Interface Export corrected Headerline and added supplier and Team from the components into the interface Export
+                    string[] ar = { /*"&Export LPS",*/ "&Export LPS V2.3", "About...", "Create Teststructure 2.3", "Test LPS Export 2.3"}; // mek2hi: improved Interface Export corrected Headerline and added supplier and Team from the components into the interface Export
 
                     return ar;
             }
@@ -85,8 +85,14 @@ namespace RB_EA_LPSGen
             {
                 case "Test LPS Export 2.3":
                     TestLPSExport testLPSExport = new TestLPSExport(Repository);
-                    testLPSExport.startTestFlow();
+                    testLPSExport.checkGeneratedStructure();
                     break;
+
+                case "Create Teststructure 2.3":
+                    TestLPSExport testLPSExport2 = new TestLPSExport(Repository);
+                    testLPSExport2.generateTestStructure();
+                    break;
+                
                 
                 case "&Export LPS":
                     LpsExport lpsexp = new LpsExport(Repository); 
