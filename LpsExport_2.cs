@@ -288,7 +288,11 @@ namespace RB_EA_LPSGen
 
                         ruleCheckAndHandle_isInterfaceComponentAnInstance(interfaceComponent);
 
-
+                        if (interfaceComponent.Name.Equals("SERVICE.InternalAmpHandler"))
+                        {
+                            m_BaseCommands.WriteToLog("Found");
+                        }
+ 
 
                         exportTagInfo(interfaceComponent, "GMVCU_Supplier", 6, wtf);
                         exportTagInfo(interfaceComponent, "GMVCU_Team", 7, wtf);

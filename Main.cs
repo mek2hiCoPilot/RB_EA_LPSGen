@@ -40,7 +40,7 @@ namespace RB_EA_LPSGen
                     return "-&RB_EA_LPSGen";
                 case "-&RB_EA_LPSGen":
                     //string[] ar = { "&Export LPS", "&Import LPS", "&Report Diagram Info",/*"&Compare Data", "&Create new Elements",*/ "-", "Check database", "Check product declarations", "Check source code", "Found last changes", "Tag maintenance", "Color Diagram", "-", "About..." };
-                    string[] ar = { /*"&Export LPS",*/ "&Export LPS V2.3", "About...", "Create Teststructure 2.3", "Test LPS Export 2.3"}; // mek2hi: improved Interface Export corrected Headerline and added supplier and Team from the components into the interface Export
+                    string[] ar = { /*"&Export LPS",*/ "&Export LPS V2.4", "About...", "Create Teststructure 2.4", "Test LPS Export 2.4"}; // mek2hi: improved Interface Export corrected Headerline and added supplier and Team from the components into the interface Export
 
                     return ar;
             }
@@ -83,12 +83,12 @@ namespace RB_EA_LPSGen
          
             switch (ItemName)
             {
-                case "Test LPS Export 2.3":
+                case "Test LPS Export 2.4":
                     TestLPSExport testLPSExport = new TestLPSExport(Repository);
                     testLPSExport.checkGeneratedStructure();
                     break;
 
-                case "Create Teststructure 2.3":
+                case "Create Teststructure 2.4":
                     TestLPSExport testLPSExport2 = new TestLPSExport(Repository);
                     testLPSExport2.generateTestStructure();
                     break;
@@ -99,7 +99,7 @@ namespace RB_EA_LPSGen
                     lpsexp.doExport(m_LPSItem);
                     break;
 
-                case "&Export LPS V2.3":
+                case "&Export LPS V2.4":
                     LpsExport_2 lpsexp_2 = new LpsExport_2(Repository); //mek2hi: this is the only existing entry in the new list 
                     //lpsexp_2.setLPSItem(m_LPSItem_2);
                     lpsexp_2.doExport();
