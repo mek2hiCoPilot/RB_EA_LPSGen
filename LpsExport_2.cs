@@ -363,9 +363,16 @@ namespace RB_EA_LPSGen
             {
                 if (theTags.Name.Equals(tagname))
                 {
-                    wtf.WriteToFile(m_FileLineNumer, tagPosition, theTags.Value);
-                    m_BaseCommands.WriteToLog("INTERFACEClient"+tagname+ " = " + theTags.Value);
-                    return true;
+                    if (theTags.Value.Equals(""))
+                    {
+                        m_BaseCommands.WriteToLog("Error empty tag value found in " + interfaceComponent +" for the tag: "+theTags.Name);
+                    }
+                    else
+                    {
+                        wtf.WriteToFile(m_FileLineNumer, tagPosition, theTags.Value);
+                        m_BaseCommands.WriteToLog("INTERFACEClient" + tagname + " = " + theTags.Value);
+                        return true;
+                    }
                 }
             }
             return false;
